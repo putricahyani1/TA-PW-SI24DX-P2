@@ -36,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           height={60}/>
         </header>
         
+        {/* content */}
         {children}
         </body>
     </html>
