@@ -29,7 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         {/* header */}
         <header>
-          <Image src="crud/public/logo web.jpg" alt="Logo" width={320} height={60} />
+          {/* menampilkan logo web  */}
+          <Image src="crud/public/logo web.jpg" 
+          alt="Logo Web" 
+          width={320} 
+          height={60}/>
         </header>
         
         {children}
