@@ -43,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         {/* footer */}
         <footer>
+          &copy; 2026 - P-KOST. All rights reserved.
+        </footer>
           
         </body>
     </html>
