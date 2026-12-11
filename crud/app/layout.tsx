@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* header */}
         <header>
           {/* menampilkan logo web  */}
-          <Image src="crud/public/logo web.jpg" 
+          <Image src="/logo web.jpg" 
           alt="Logo Web" 
           width={320} 
           height={60}/>
