@@ -26,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
 
-        {/*  */}
+        {/* header */}
+        <header>
+          <Image src="" alt="Logo" width={320} height={60} />
+        </header>
         
         {children}
         </body>
