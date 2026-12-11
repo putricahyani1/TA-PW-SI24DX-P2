@@ -37,7 +37,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         
         {/* content */}
-        {children}
+        <main>
+          {children}
+        </main>
+
+        
         </body>
     </html>
   );
