@@ -30,10 +30,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* header */}
         <header>
           {/* menampilkan logo web  */}
-          <Image src="/logo web.jpg" 
+          <Image src="/logo web.jpg"  // Mengambil gambar dari folder public
           alt="Logo Web" 
-          width={320} 
-          height={60}/>
+          width={320}  // Mengatur lebar logo
+          height={60} // Mengatur tinggi logo
+          priority //memprioritaskan pemuatan gambar
+          /> 
         </header>
         
         {/* content */}
