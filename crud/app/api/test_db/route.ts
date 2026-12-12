@@ -5,5 +5,7 @@ import { NextResponse } from "next/server";
 
 // GET: Menguji koneksi database P-KOST
 export const GET = async () => {
-    
+    try {
+        
+    }
 };
