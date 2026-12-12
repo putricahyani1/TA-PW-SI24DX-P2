@@ -217,4 +217,18 @@ export const PUT = async (request: NextRequest) => {
         );
     }
 
+        //Mengubah data pengguna
+        // Mengubah data pengguna berdasarkan ID
+    const update = await prisma.tb_user.update({
+        where: {
+            id: Number(id)
+        },
+        data: {
+            nama: nama,
+            email: email,
+            role: role,
+            noHp: noHp || null
+        },
+    });
+
 };
