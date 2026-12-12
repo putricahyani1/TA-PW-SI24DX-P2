@@ -172,4 +172,22 @@ export const PUT = async (request: NextRequest) => {
         );
     }
 
+    // Mencari pengguna berdasarkan ID
+    //findUnique() mencari satu pengguna berdasarkan ID-data unik.
+    const checkUser = await prisma.tb_user.findUnique({
+        where: { id: Number(id) }
+    });
+
+    // Jika pengguna tidak ditemukan, kirim respons error
+    if (!checkUser) {
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Data pengguna tidak ditemukan",
+                meta: { code: 404 }
+            },
+            { status: 404 }
+        );
+    }
+
 };
