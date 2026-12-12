@@ -2,11 +2,11 @@
 import { prisma } from "@/lib/prisma";
 // Mengimpor NextResponse untuk mengirim respons API
 import { NextRequest, NextResponse } from "next/server";
-
 // Mengimpor bcrypt untuk melakukan hashing password
 import bcrypt from "bcrypt";
 
 // GET: Menampilkan seluruh data pengguna
+// GET digunakan untuk mengambil data pengguna dari database lalu ditampilkan.
 export const GET = async () => {
     try {  
         // menggunakan select untuk Mengambil data pengguna tanpa menyertakan password
@@ -55,6 +55,7 @@ export const GET = async () => {
 
 
 // POST: Menambahkan data pengguna baru
+// POST digunakan untuk menambahkan data pengguna baru ke database dan menyimpannya.
 export const POST = async (request: NextRequest) => {
     try {
         // Membaca data yang dikirim melalui request body
@@ -143,7 +144,8 @@ export const POST = async (request: NextRequest) => {
         }
 };
 
-// PUT: Mengubah data pengguna
+
+// PUT: Mengubah data pengguna/ mengupdate data pengguna
 // PUT digunakan untuk memperbarui data pengguna.
 //request menerima data yang dikirim melalui Apidog.
 export const PUT = async (request: NextRequest) => {
@@ -290,6 +292,13 @@ export const DELETE = async (request: NextRequest) => {
             { status: 400 }
         );
     }
+
+    // Mencari pengguna berdasarkan ID
+    const checkUser = await prisma.tb_user.findUnique({
+        where: {
+            id: Number(id)
+        }
+    });
 
     } catch (error) {
         // Menampilkan error DELETE pada terminal
