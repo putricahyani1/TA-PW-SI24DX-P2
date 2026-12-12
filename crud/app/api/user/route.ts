@@ -300,6 +300,19 @@ export const DELETE = async (request: NextRequest) => {
         }
     });
 
+    // Jika pengguna tidak ditemukan
+    // tanda seru emg kode untuk membalikkan nilai true menjadi false, dan sebaliknya. Jadi jika checkUser bernilai null, maka !checkUser akan bernilai true.
+    if (!checkUser) {
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Data pengguna tidak ditemukan",
+                meta: { code: 404 }
+            },
+            { status: 404 }
+        );
+    }
+
     } catch (error) {
         // Menampilkan error DELETE pada terminal
             
