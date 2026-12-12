@@ -276,11 +276,12 @@ export const DELETE = async (request: NextRequest) => {
         // Membaca data yang dikirim melalui request body
         const body = await request.json();
 
-// Mengambil ID pengguna dari request body
-const { id } = body;
+    // Mengambil ID pengguna dari request body
+    const { id } = body;
+
     } catch (error) {
         // Menampilkan error DELETE pada terminal
-        
+            
         console.error("Error DELETE pengguna:", error);
 
         // Mengirim respons jika gagal menghapus pengguna
@@ -289,7 +290,7 @@ const { id } = body;
                 success: false,
                 message: "Gagal menghapus data pengguna"
             },
-            { status: 500 }
+             { status: 500 }
         );
     }
 };
