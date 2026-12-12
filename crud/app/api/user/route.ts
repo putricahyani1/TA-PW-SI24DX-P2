@@ -313,6 +313,16 @@ export const DELETE = async (request: NextRequest) => {
         );
     }
 
+    // Menghapus data pengguna berdasarkan ID
+    // prisma.tb_user.delete() digunakan untuk menghapus data pengguna.
+    const hapus = await prisma.tb_user.delete({
+        // where menentukan data yang akan dihapus.
+        where: {
+            // Number(id) mengubah ID menjadi angka sesuai tipe data di database.
+            id: Number(id)
+        }
+    });
+
     } catch (error) {
         // Menampilkan error DELETE pada terminal
             
