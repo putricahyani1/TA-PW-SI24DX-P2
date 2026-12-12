@@ -11,3 +11,15 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+
+// buat model/tabel pengguna
+model tb_user {
+  id         Int    @id @default(autoincrement()) // ID pengguna
+  nama       String @db.VarChar(100) // Nama pengguna
+  email      String @db.VarChar(100) @unique // Email unik pengguna
+  password   String @db.VarChar(255) // Password yang sudah di-hash
+  role       String @db.VarChar(20) // Jenis akun pengguna
+  noHp       String? @db.VarChar(15) // Nomor HP, boleh kosong
+}
+
