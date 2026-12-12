@@ -159,23 +159,16 @@ export const PUT = async (request: NextRequest) => {
     // Memeriksa apakah ID dan data wajib sudah diisi
     const check = !id || !nama || !email || !role;
 
-
-    // Lanjutkan proses PUT di sini
-
-    } 
-    //catch menangani kesalahan jika proses gagal
-    catch (error) {
-
-        // Menampilkan error PUT pada terminal
-        console.error("Error PUT pengguna:", error);
-
-        // Mengirim respons jika gagal mengubah data pengguna
+    // Jika ada data yg wajib di isi kosong, kirim respons error
+    if (check) {
         return NextResponse.json(
             {
                 success: false,
-                message: "Gagal mengubah data pengguna"
+                message: "ID, nama, email, dan role wajib diisi",
+                meta: { code: 400 }
             },
-            { status: 500 }
+            { status: 400 }
         );
     }
+
 };
