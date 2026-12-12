@@ -267,3 +267,29 @@ export const PUT = async (request: NextRequest) => {
         );
     }
 };
+
+
+// DELETE: Menghapus data pengguna
+// request menerima ID pengguna yang ingin dihapus.
+export const DELETE = async (request: NextRequest) => {
+    try {
+        // Membaca data yang dikirim melalui request body
+        const body = await request.json();
+
+// Mengambil ID pengguna dari request body
+const { id } = body;
+    } catch (error) {
+        // Menampilkan error DELETE pada terminal
+        
+        console.error("Error DELETE pengguna:", error);
+
+        // Mengirim respons jika gagal menghapus pengguna
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal menghapus data pengguna"
+            },
+            { status: 500 }
+        );
+    }
+};
