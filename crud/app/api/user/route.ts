@@ -9,7 +9,7 @@ import bcrypt from "bcrypt";
 // GET: Menampilkan seluruh data pengguna
 export const GET = async () => {
     try {  
-        // Mengambil data pengguna tanpa menyertakan password
+        // menggunakan select untuk Mengambil data pengguna tanpa menyertakan password
         const user = await prisma.tb_user.findMany({
             select: {
                 id: true,
@@ -141,4 +141,28 @@ export const POST = async (request: NextRequest) => {
                 { status: 500 }
             );
         }
+};
+
+// PUT: Mengubah data pengguna
+// PUT digunakan untuk memperbarui data pengguna.
+//request menerima data yang dikirim melalui Apidog.
+export const PUT = async (request: NextRequest) => {
+    // try menampung proses perubahan data.
+
+    try {
+
+    //catch menangani kesalahan jika proses gagal
+    } catch (error) {
+        // Menampilkan error PUT pada terminal
+        console.error("Error PUT pengguna:", error);
+
+        // Mengirim respons jika gagal mengubah data pengguna
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal mengubah data pengguna"
+            },
+            { status: 500 }
+        );
+    }
 };
