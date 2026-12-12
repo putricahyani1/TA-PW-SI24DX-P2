@@ -147,8 +147,9 @@ export const POST = async (request: NextRequest) => {
 // PUT digunakan untuk memperbarui data pengguna.
 //request menerima data yang dikirim melalui Apidog.
 export const PUT = async (request: NextRequest) => {
-    // try menampung proses perubahan data.
 
+    // membaca data yang dikirim melalui Apidog dan memvalidasi data wajib.
+    // try menampung proses perubahan data.
     try {
     // Membaca data yang dikirim melalui request body
     const body = await request.json();
