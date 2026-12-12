@@ -43,3 +43,22 @@ export const GET = async () => {
         { status: 500 }
     );
 };
+
+// POST: Menambahkan data pengguna baru
+export const POST = async (request: NextRequest) => {
+    try {
+
+    } catch (error) {
+        // Menampilkan error POST pada terminal
+        console.error("Error POST pengguna:", error);
+
+        // Mengirim respons jika gagal menambahkan pengguna
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal menambahkan data pengguna"
+            },
+            { status: 500 }
+        );
+    }
+};
