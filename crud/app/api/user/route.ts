@@ -51,6 +51,7 @@ export const POST = async (request: NextRequest) => {
     try {
         // Membaca data yang dikirim melalui request body
         const body = await request.json();
+        const { nama, email, password, role, noHp } = body;
         
         // Mengambil data pengguna dari request body
         const check = !nama || !email || !password || !role;
@@ -68,6 +69,26 @@ export const POST = async (request: NextRequest) => {
                 { status: 400 }
             );
         }
+
+        // Mencari pengguna berdasarkan email yang dikirim
+        const checkEmail = await prisma.tb_user.findUnique({
+            where: {
+                email: email
+            }
+        });
+
+        // Memeriksa apakah email sudah digunakan
+        if (checkEmail) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Email sudah terdaftar"
+                },
+                { status: 409 }
+            );
+        }
+
+        
 
     } 
 };
