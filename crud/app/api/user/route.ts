@@ -190,4 +190,31 @@ export const PUT = async (request: NextRequest) => {
         );
     }
 
+    // Mengecek apakah email sudah digunakan pengguna lain
+    // findFirst() mencari pengguna yang memiliki email tersebut.
+    const checkEmail = await prisma.tb_user.findFirst({
+        where: {
+            email: email,
+            // NOT id berarti tidak menghitung ID pengguna yang sedang diedit.
+            NOT: {
+                id: Number(id)
+            }
+        }
+    });
+
+    // Jika email sudah digunakan pengguna lain
+ 
+
+    if (checkEmail) {
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Email sudah digunakan",
+                // Jika email digunakan pengguna lain, API mengirim status 409.
+                meta: { code: 409 }
+            },
+            { status: 409 }
+        );
+    }
+
 };
