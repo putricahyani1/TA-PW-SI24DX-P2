@@ -123,9 +123,9 @@ export const POST = async (request: NextRequest) => {
             success: true,
             message: "Data Pengguna Berhasil Disimpan",
                data: save,
-            meta: {
-                code: 201,
-             }
+                meta: {
+                    code: 201,
+                }
         }, {status: 201});
 
     }   catch (error) {
@@ -150,9 +150,22 @@ export const PUT = async (request: NextRequest) => {
     // try menampung proses perubahan data.
 
     try {
+    // Membaca data yang dikirim melalui request body
+    const body = await request.json();
 
+    // Mengambil ID dan data pengguna dari request body
+    const { id, nama, email, role, noHp } = body;
+
+    // Memeriksa apakah ID dan data wajib sudah diisi
+    const check = !id || !nama || !email || !role;
+
+
+    // Lanjutkan proses PUT di sini
+
+    } 
     //catch menangani kesalahan jika proses gagal
-    } catch (error) {
+    catch (error) {
+
         // Menampilkan error PUT pada terminal
         console.error("Error PUT pengguna:", error);
 
