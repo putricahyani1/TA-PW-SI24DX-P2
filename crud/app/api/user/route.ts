@@ -238,4 +238,19 @@ export const PUT = async (request: NextRequest) => {
             noHp: true
         }
     });
+
+    // Mengirim respons jika data pengguna berhasil diubah
+    return NextResponse.json(
+        {
+            // success: true menandakan proses berhasil.
+            success: true,
+            message: "Data pengguna berhasil diubah",
+            // data: update menampilkan data pengguna yang sudah diperbarui.
+            data: update,
+            meta: {
+                code: 200
+            }
+        },
+        { status: 200 }
+    );
 };
