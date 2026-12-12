@@ -96,7 +96,19 @@ export const POST = async (request: NextRequest) => {
             password: passwordHash,
             role: body.role,
             noHp: body.noHp || null // tanda ||, tanpa noHp akan bernilai null jika tidak diisi
+        },
+
+        // menggunakan select di prisma agar hanya mengambil kolom yang boleh ditampilkan pada respons API, sehingga password tidak akan dikirimkan kembali ke client
+        // memilih data yang boleh ditampilkan pada respons API
+        select: {
+            id: true,
+            nama: true,
+            email: true,
+            role: true,
+            noHp: true
         }
+
+
     });
         // Mengirim respons jika data pengguna berhasil disimpan
         return NextResponse.json({
@@ -108,23 +120,17 @@ export const POST = async (request: NextRequest) => {
              }
         }, {status: 201});
 
+    }   catch (error) {
+             // Menampilkan error POST pada terminal
+            console.error("Error POST pengguna:", error);
 
-
-
-    } catch (error) {
-         // Menampilkan error POST pada terminal
-        console.error("Error POST pengguna:", error);
-
-         // Mengirim respons jika gagal menambahkan pengguna
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Gagal menambahkan data pengguna"
-                meta: {
-                    code: 409,
-                }
-            },
-            { status: 500 }
+             // Mengirim respons jika gagal menambahkan pengguna
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Gagal menambahkan data pengguna"
+                },
+                { status: 500 }
             );
         }
 };
