@@ -1,7 +1,7 @@
 // Mengimpor Prisma untuk mengakses database
 import { prisma } from "@/lib/prisma";
 // Mengimpor NextResponse untuk mengirim respons API
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // Mengimpor bcrypt untuk melakukan hashing password
 import bcrypt from "bcrypt";
@@ -47,6 +47,11 @@ export const GET = async () => {
 // POST: Menambahkan data pengguna baru
 export const POST = async (request: NextRequest) => {
     try {
+        // Membaca data yang dikirim melalui request body
+        const body = await request.json();
+        
+        // Mengambil data pengguna dari request body
+        const { nama, email, password, role, noHp } = body;
 
     } catch (error) {
         // Menampilkan error POST pada terminal
