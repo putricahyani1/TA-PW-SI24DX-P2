@@ -50,3 +50,18 @@ model tb_kamar {
 }
 
 
+// buat model/tabel booking
+model tb_booking {
+  id              Int      @id @default(autoincrement()) // ID booking
+  nama_pemesan    String   @db.VarChar(100) // Nama pencari kost
+  noHp            String   @db.VarChar(15) // Nomor HP pemesan
+  nama_kost       String   @db.VarChar(100) // Nama kost yang dipesan
+  nomor_kamar     String   @db.VarChar(20) // Nomor kamar yang dipilih
+  tanggal_masuk   DateTime // Tanggal rencana masuk kost
+  lama_sewa       Int      // Lama sewa dalam bulan
+  total_harga     Int      // Total harga sewa
+  status          String   @default("Menunggu") @db.VarChar(20) // Status permintaan booking
+  createdAt       DateTime @default(now()) // Waktu booking dibuat
+}
+
+
