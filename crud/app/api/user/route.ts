@@ -30,19 +30,21 @@ export const GET = async () => {
             { status: 200 }
         );
 
-    } 
-    // Menampilkan error pada terminal
-    console.error("Error GET pengguna:", error);
+    } catch (error) {
+        // Menampilkan error pada terminal
+        console.error("Error GET pengguna:", error);
 
-    // Mengirim respons jika gagal mengambil data pengguna
-    return NextResponse.json(
-        {
-            success: false,
-            message: "Gagal mengambil data pengguna"
-        },
-        { status: 500 }
-    );
-};
+        // Mengirim respons jika gagal mengambil data pengguna
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal mengambil data pengguna"
+            },
+            { status: 500 }
+        );
+    };
+}
+
 
 // POST: Menambahkan data pengguna baru
 export const POST = async (request: NextRequest) => {
