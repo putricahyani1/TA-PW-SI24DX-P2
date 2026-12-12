@@ -33,7 +33,7 @@ export const GET = async () => {
         console.error("Error GET pengguna:", error);
 
         // Mengirim respons jika terjadi kesalahan
-        return NextResponse.json(
+        return NextResponse.json( 
             {
                 success: false,
                 message: "Gagal mengambil data pengguna"
