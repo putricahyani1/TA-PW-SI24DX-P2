@@ -320,6 +320,14 @@ export const DELETE = async (request: NextRequest) => {
         where: {
             // Number(id) mengubah ID menjadi angka sesuai tipe data di database.
             id: Number(id)
+        },
+         // Memilih data yang boleh ditampilkan / agar pass tidak ditampilkan dan tidak ikut di hapus, maka menggunakan select untuk memilih kolom yang boleh ditampilkan pada respons API.
+        select: {
+            id: true,
+            nama: true,
+            email: true,
+            role: true,
+            noHp: true
         }
     });
 
@@ -338,7 +346,6 @@ export const DELETE = async (request: NextRequest) => {
 
     } catch (error) {
         // Menampilkan error DELETE pada terminal
-            
         console.error("Error DELETE pengguna:", error);
 
         // Mengirim respons jika gagal menghapus pengguna
