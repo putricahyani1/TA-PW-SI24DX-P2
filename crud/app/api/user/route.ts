@@ -279,6 +279,18 @@ export const DELETE = async (request: NextRequest) => {
     // Mengambil ID pengguna dari request body
     const { id } = body;
 
+    // Memeriksa apakah ID sudah diisi
+    if (!id) {
+        return NextResponse.json(
+            {
+                success: false,
+                message: "ID pengguna wajib diisi",
+                meta: { code: 400 }
+            },
+            { status: 400 }
+        );
+    }
+
     } catch (error) {
         // Menampilkan error DELETE pada terminal
             
