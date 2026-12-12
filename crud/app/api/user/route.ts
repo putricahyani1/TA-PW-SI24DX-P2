@@ -323,6 +323,19 @@ export const DELETE = async (request: NextRequest) => {
         }
     });
 
+    // Mengirim respons jika data pengguna berhasil dihapus
+    return NextResponse.json(
+        {
+            success: true,
+            message: "Data pengguna berhasil dihapus",
+            data: hapus,
+            meta: {
+                code: 200
+            }
+        },
+        { status: 200 }
+    );
+
     } catch (error) {
         // Menampilkan error DELETE pada terminal
             
