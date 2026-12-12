@@ -57,18 +57,17 @@ export const POST = async (request: NextRequest) => {
         const check = !nama || !email || !password || !role;
 
         // Jika check bernilai true, berarti ada data yang kosong
-        if (check) 
-            {
-                return NextResponse.json({
-                    success: false,
-                    message: "Nama, email, password, dan role wajib diisi",
-                    meta: {
-                        code: 400,
-                    }
-                },
-                { status: 400 }
-            );
-        }
+        if (check) {
+            return NextResponse.json({
+                success: false,
+                message: "Nama, email, password, dan role wajib diisi",
+                meta: {
+                    code: 400,
+                }
+            },
+            { status: 400 }
+        );
+    }
 
         // Mencari pengguna berdasarkan email yang dikirim
         const checkEmail = await prisma.tb_user.findUnique({
@@ -84,11 +83,24 @@ export const POST = async (request: NextRequest) => {
                     success: false,
                     message: "Email sudah terdaftar"
                 },
-                { status: 409 }
+                { status: 400 }
+            );
+        } 
+
+        // Mengubah password menjadi bentuk hash sebelum disimpan
+        const passwordHash = await bcrypt.hash(password, 10);
+
+    } catch (error) {
+         // Menampilkan error POST pada terminal
+        console.error("Error POST pengguna:", error);
+
+         // Mengirim respons jika gagal menambahkan pengguna
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal menambahkan data pengguna"
+            },
+            { status: 500 }
             );
         }
-
-        
-
-    } 
 };
