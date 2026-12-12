@@ -97,7 +97,19 @@ export const POST = async (request: NextRequest) => {
             role: body.role,
             noHp: body.noHp || null // tanda ||, tanpa noHp akan bernilai null jika tidak diisi
         }
-});
+    });
+        // Mengirim respons jika data pengguna berhasil disimpan
+        return NextResponse.json({
+            success: true,
+            message: "Data Pengguna Berhasil Disimpan",
+               data: save,
+            meta: {
+                code: 201,
+             }
+        }, {status: 201});
+
+
+
 
     } catch (error) {
          // Menampilkan error POST pada terminal
