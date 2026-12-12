@@ -9,8 +9,16 @@ import bcrypt from "bcrypt";
 // GET: Menampilkan seluruh data pengguna
 export const GET = async () => {
     try {  
-        // Mengambil seluruh data pengguna dari tabel tb_user
-        const user = await prisma.tb_user.findMany();
+        // Mengambil data pengguna tanpa menyertakan password
+        const user = await prisma.tb_user.findMany({
+            select: {
+                id: true,
+                nama: true,
+                email: true,
+                role: true,
+                noHp: true
+            }
+        });
 
         // Mengirim respons jika data berhasil diambil
         return NextResponse.json(
@@ -77,7 +85,7 @@ export const POST = async (request: NextRequest) => {
         if (checkEmail) {
             return NextResponse.json({
                     success: false,
-                    message: "Email sudah terdaftar"
+                    message: "Email sudah terdaftar",
                     meta: {
                         code: 409,
                     }
