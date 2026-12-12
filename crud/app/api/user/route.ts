@@ -53,19 +53,21 @@ export const POST = async (request: NextRequest) => {
         const body = await request.json();
         
         // Mengambil data pengguna dari request body
-        const { nama, email, password, role, noHp } = body;
+        const check = !nama || !email || !password || !role;
 
-    } catch (error) {
-        // Menampilkan error POST pada terminal
-        console.error("Error POST pengguna:", error);
-
-        // Mengirim respons jika gagal menambahkan pengguna
-        return NextResponse.json(
+        // Jika check bernilai true, berarti ada data yang kosong
+        if (check) 
             {
-                success: false,
-                message: "Gagal menambahkan data pengguna"
-            },
-            { status: 500 }
-        );
-    }
+                return NextResponse.json({
+                    success: false,
+                    message: "Nama, email, password, dan role wajib diisi",
+                    meta: {
+                        code: 400,
+                    }
+                },
+                { status: 400 }
+            );
+        }
+
+    } 
 };
