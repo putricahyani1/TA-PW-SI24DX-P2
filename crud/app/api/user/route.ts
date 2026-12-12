@@ -9,6 +9,27 @@ export const GET = async () => {
         // Mengambil seluruh data pengguna dari tabel tb_user
         const user = await prisma.tb_user.findMany();
 
+        // Mengirim respons jika data berhasil diambil
+        return NextResponse.json(
+            {
+                success: true,
+                message: user.length === 0
+                    ? "Data pengguna tidak ada"
+                    : "Data pengguna berhasil diambil",
+                data: user,
+                meta: {
+                    total: user.length,
+                    code: 200,
+                    status: "success",
+                    timestamp: new Date().toISOString()
+                }
+            },
+            { status: 200 }
+        );
+
     } catch (error) {
+        console.error("Error GET pengguna:", error);
+
+        
     } 
 };
