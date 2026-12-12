@@ -6,6 +6,7 @@ import { NextResponse } from "next/server";
 // GET: Menguji koneksi database P-KOST
 export const GET = async () => {
     try {
-        
+        // Mengambil seluruh data pengguna dari tabel tb_user
+        const user = await prisma.tb_user.findMany();
     }
-};
+}; 
