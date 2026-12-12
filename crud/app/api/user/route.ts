@@ -249,8 +249,21 @@ export const PUT = async (request: NextRequest) => {
             data: update,
             meta: {
                 code: 200
-            }
-        },
-        { status: 200 }
-    );
+                }
+            },
+            { status: 200 }
+        );
+    } catch (error) {
+        // Menampilkan error PUT pada terminal
+        console.error("Error PUT pengguna:", error);
+
+        // Mengirim respons jika gagal mengubah data pengguna
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal mengubah data pengguna"
+            },
+            { status: 500 }
+        );
+    }
 };
