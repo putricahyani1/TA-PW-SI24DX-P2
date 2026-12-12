@@ -229,6 +229,13 @@ export const PUT = async (request: NextRequest) => {
             role: role,
             noHp: noHp || null
         },
+         // Memilih data yang boleh ditampilkan
+        select: {
+            id: true,
+            nama: true,
+            email: true,
+            role: true,
+            noHp: true
+        }
     });
-
 };
