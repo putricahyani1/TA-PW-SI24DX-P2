@@ -61,9 +61,6 @@ export const POST = async (request: NextRequest) => {
             return NextResponse.json({
                 success: false,
                 message: "Nama, email, password, dan role wajib diisi",
-                meta: {
-                    code: 400,
-                }
             },
             { status: 400 }
         );
@@ -72,23 +69,35 @@ export const POST = async (request: NextRequest) => {
         // Mencari pengguna berdasarkan email yang dikirim
         const checkEmail = await prisma.tb_user.findUnique({
             where: {
-                email: email
+                email: body.email
             }
         });
 
         // Memeriksa apakah email sudah digunakan
         if (checkEmail) {
-            return NextResponse.json(
-                {
+            return NextResponse.json({
                     success: false,
                     message: "Email sudah terdaftar"
-                },
-                { status: 400 }
+                    meta: {
+                        code: 409,
+                    }
+                },{ status: 409 }
             );
         } 
 
         // Mengubah password menjadi bentuk hash sebelum disimpan
         const passwordHash = await bcrypt.hash(password, 10);
+
+        // Menyimpan data pengguna baru ke tabel tb_user
+        const save = await prisma.tb_user.create({
+        data: {
+            nama: body.nama,
+            email: body.email,
+            password: passwordHash,
+            role: body.role,
+            noHp: body.noHp || null // tanda ||, tanpa noHp akan bernilai null jika tidak diisi
+        }
+});
 
     } catch (error) {
          // Menampilkan error POST pada terminal
@@ -99,6 +108,9 @@ export const POST = async (request: NextRequest) => {
             {
                 success: false,
                 message: "Gagal menambahkan data pengguna"
+                meta: {
+                    code: 409,
+                }
             },
             { status: 500 }
             );
