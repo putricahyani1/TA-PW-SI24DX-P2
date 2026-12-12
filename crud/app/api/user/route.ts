@@ -27,9 +27,16 @@ export const GET = async () => {
             { status: 200 }
         );
 
-    } catch (error) {
-        console.error("Error GET pengguna:", error);
-
-        
     } 
+    // Menampilkan error pada terminal
+    console.error("Error GET pengguna:", error);
+
+    // Mengirim respons jika gagal mengambil data pengguna
+    return NextResponse.json(
+        {
+            success: false,
+            message: "Gagal mengambil data pengguna"
+        },
+        { status: 500 }
+    );
 };
