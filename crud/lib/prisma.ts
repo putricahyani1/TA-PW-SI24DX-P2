@@ -1,4 +1,4 @@
 
- // Mengimpor konfigurasi dari file .env
+ /// Mengimpor konfigurasi dari file .env
 import "dotenv/config";
 
