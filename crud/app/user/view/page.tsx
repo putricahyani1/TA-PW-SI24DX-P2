@@ -17,10 +17,6 @@ export default function ViewUserPage() {
     ]);
     setLoading(false);
   }, []);
-        
-    }
-    ambilData();
-  }, []);
   return (
     <div className="min-h-screen bg-kost-putih p-6">
       <div className="max-w-5xl mx-auto">
@@ -43,7 +39,20 @@ export default function ViewUserPage() {
               </tr>
             </thead>
             <tbody>
-              {/* isi data nanti diambil dari API */}
+              {loading && (
+                <tr><td colSpan={4} className="text-center">Memuat data...</td></tr>
+              )}
+              {!loading && dataUser.length === 0 && (
+                <tr><td colSpan={4} className="text-center">Belum ada data penghuni</td></tr>
+              )}
+              {dataUser.map((item, index) => (
+                <tr key={item.id}>
+                  <td>{index + 1}</td>
+                  <td>{item.nama}</td>
+                  <td>{item.email}</td>
+                  <td></td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
