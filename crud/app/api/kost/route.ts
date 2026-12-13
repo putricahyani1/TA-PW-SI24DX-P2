@@ -138,7 +138,18 @@ export const PUT = async (request: NextRequest) => {
             where: {
                 id: Number(id)
             }
-});
+        });
+
+        // Memeriksa apakah data kost ditemukan
+        if (!cariKost) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Data kost tidak ditemukan"
+                },
+                { status: 404 }
+            );
+        }
 
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
