@@ -165,6 +165,17 @@ export const PUT = async (request: NextRequest) => {
             }
         });
 
+        // Mengirim respons jika data kost berhasil diubah
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kost berhasil diubah",
+                data: kost
+            },
+            { status: 200 }
+        );
+
+
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
         console.error("Error PUT kost:", error);
