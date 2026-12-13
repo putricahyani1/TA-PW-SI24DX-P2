@@ -47,7 +47,10 @@ export const GET = async () => {
 // POST: Menambahkan data kost ke database
 export const POST = async (request: NextRequest) => {
     try {
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
 
+        
     } catch (error) {
         // Menampilkan error POST kost pada terminal
         console.error("Error POST kost:", error);
