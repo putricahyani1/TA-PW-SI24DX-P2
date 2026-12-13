@@ -68,6 +68,19 @@ export const POST = async (request: NextRequest) => {
             );
         }
 
+        // Menambahkan data kost baru ke tabel tb_kost
+        // prisma.tb_kost.create() digunakan untuk menambahkan data baru ke tabel tb_kost.
+        const kost = await prisma.tb_kost.create({
+            // didalam data ini berisi data yg akan di simpn
+            data: {
+                nama_kost,
+                alamat,
+                deskripsi,
+                fasilitas,
+                noHp
+            }
+        });
+
 
     } catch (error) {
         // Menampilkan error POST kost pada terminal
