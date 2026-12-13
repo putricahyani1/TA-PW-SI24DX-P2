@@ -151,6 +151,20 @@ export const PUT = async (request: NextRequest) => {
             );
         }
 
+        // Mengubah data kost berdasarkan ID
+        const kost = await prisma.tb_kost.update({
+            where: {
+                id: Number(id)
+            },
+            data: {
+                nama_kost,
+                alamat,
+                deskripsi,
+                fasilitas,
+                noHp
+            }
+        });
+
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
         console.error("Error PUT kost:", error);
