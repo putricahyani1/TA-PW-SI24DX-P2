@@ -118,6 +118,20 @@ export const PUT = async (request: NextRequest) => {
         // Mengambil nilai setiap field/tabel dari request body
         const { id, nama_kost, alamat, deskripsi, fasilitas, noHp } = body;
 
+        // Memeriksa apakah ID, nama kost, alamat, dan nomor HP sudah diisi
+        // krena id, nama_kost, alamat, dan noHp adalah data yang wajib harus diisi
+        const check = !id || !nama_kost || !alamat || !noHp;
+
+        // Memeriksa dan memberikan respons apakah ada data yg wajib isi blm diisi pengguna
+        if (check) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "ID, nama kost, alamat, dan nomor HP wajib diisi"
+                },
+                { status: 400 }
+            );
+        }
 
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
