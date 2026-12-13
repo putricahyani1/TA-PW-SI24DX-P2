@@ -114,7 +114,11 @@ export const PUT = async (request: NextRequest) => {
     try {
         // Mengambil data yang dikirim melalui request body
         const body = await request.json();
-        
+
+        // Mengambil nilai setiap field/tabel dari request body
+        const { id, nama_kost, alamat, deskripsi, fasilitas, noHp } = body;
+
+
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
         console.error("Error PUT kost:", error);
