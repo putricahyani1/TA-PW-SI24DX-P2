@@ -34,3 +34,11 @@ body {
   --color-kost-ungu: #7b5cf5;
   --color-kost-putih: #f6f8fc;
 }
+
+
+body {
+  background-color: var(--color-kost-putih);
+  color: var(--color-kost-navy);
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
