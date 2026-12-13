@@ -92,9 +92,18 @@ export const POST = async (request: NextRequest) => {
             { status: 201 }
         );
 
-
     } catch (error) {
         // Menampilkan error POST kost pada terminal
         console.error("Error POST kost:", error); 
+
+        // Mengirim respons jika gagal menambahkan data kost
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal menambahkan data kost"
+            },
+            { status: 500 }
+        );
+
     }
 };
