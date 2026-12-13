@@ -8,7 +8,35 @@ export const GET = async () => {
     try {
         // Mengambil seluruh data kost dari tabel tb_kost
         const kost = await prisma.tb_kost.findMany();
-        
+
+        // Mengirim respons jika data kost berhasil diambil
+        return NextResponse.json(
+            {
+                success: true,
+                message: kost.length === 0
+                    ? "Data kost belum tersedia"
+                    : "Data kost berhasil ditampilkan",
+                data: kost,
+                // meta digunakan untuk menyimpan informasi tambahan tentang respons API.
+                meta: {
+                
+                    total: kost.length,
+                    code: 200,
+                    status: "success",
+                    timestamp: new Date().toISOString()
+                }
+            },
+            { status: 200 }
+        );
+
+
+
+
+
+
+
+
+
     } catch (error) {
         // Menampilkan error GET kost pada terminal
         console.error("Error GET kost:", error);
