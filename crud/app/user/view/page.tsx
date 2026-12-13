@@ -46,7 +46,7 @@ export default function ViewUserPage() {
                 <tr><td colSpan={4} className="text-center">Belum ada data penghuni</td></tr>
               )}
               {dataUser.map((item, index) => (
-                <tr key={item.id}>
+                <tr key={item.id} className="hover:bg-sky-50 transition-all duration-200">
                   <td>{index + 1}</td>
                   <td>{item.nama}</td>
                   <td>{item.email}</td>
