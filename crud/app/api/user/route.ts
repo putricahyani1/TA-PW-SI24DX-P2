@@ -93,7 +93,6 @@ export const POST = async (request: NextRequest) => {
                 },{ status: 409 }
             );
         } 
-
         // Mengubah password menjadi bentuk hash sebelum disimpan
         const passwordHash = await bcrypt.hash(password, 10);
 
@@ -116,8 +115,6 @@ export const POST = async (request: NextRequest) => {
             role: true,
             noHp: true
         }
-
-
     });
         // Mengirim respons jika data pengguna berhasil disimpan
         return NextResponse.json({

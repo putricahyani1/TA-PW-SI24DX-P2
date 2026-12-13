@@ -92,18 +92,29 @@ export const POST = async (request: NextRequest) => {
             { status: 201 }
         );
 
+        } catch (error) {
+            // Menampilkan error POST kost pada terminal
+            console.error("Error POST kost:", error); 
+
+            // Mengirim respons jika gagal menambahkan data kost
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Gagal menambahkan data kost"
+                },
+                { status: 500 }
+            );
+
+        }
+};
+
+
+// PUT: Mengubah data kost yang sudah ada di database
+export const PUT = async (request: NextRequest) => {
+    try {
+
     } catch (error) {
-        // Menampilkan error POST kost pada terminal
-        console.error("Error POST kost:", error); 
-
-        // Mengirim respons jika gagal menambahkan data kost
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Gagal menambahkan data kost"
-            },
-            { status: 500 }
-        );
-
+        // Menampilkan error PUT kost pada terminal
+        console.error("Error PUT kost:", error);
     }
 };
