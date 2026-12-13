@@ -8,6 +8,12 @@ export default function ViewUserPage() {
   // state untuk status loading
   const [loading, setLoading] = useState(true);
 
+  // ambil data waktu halaman pertama dibuka
+  useEffect(() => {
+    const ambilData = async () => {
+      try {
+        const res = await fetch("/api/user");
+        const hasil = await res.json();
   return (
     <div className="min-h-screen bg-kost-putih p-6">
       <div className="max-w-5xl mx-auto">
