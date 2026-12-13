@@ -133,6 +133,13 @@ export const PUT = async (request: NextRequest) => {
             );
         }
 
+        // Mencari data kost berdasarkan ID yang dikirim
+        const cariKost = await prisma.tb_kost.findUnique({
+            where: {
+                id: Number(id)
+            }
+});
+
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
         console.error("Error PUT kost:", error);
