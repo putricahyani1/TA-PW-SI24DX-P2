@@ -14,6 +14,16 @@ export default function ViewUserPage() {
       try {
         const res = await fetch("/api/user");
         const hasil = await res.json();
+        // jaga-jaga kalau bentuknya { data: [...] }
+        setDataUser(Array.isArray(hasil) ? hasil : hasil.data ?? []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    ambilData();
+  }, []);
   return (
     <div className="min-h-screen bg-kost-putih p-6">
       <div className="max-w-5xl mx-auto">
