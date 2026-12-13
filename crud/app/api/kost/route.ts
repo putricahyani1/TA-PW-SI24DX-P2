@@ -50,7 +50,9 @@ export const POST = async (request: NextRequest) => {
         // Mengambil data yang dikirim melalui request body
         const body = await request.json();
 
-        
+        // Mengambil nilai setiap field dari request body
+        const { nama_kost, alamat, deskripsi, fasilitas, noHp } = body;
+
     } catch (error) {
         // Menampilkan error POST kost pada terminal
         console.error("Error POST kost:", error);
