@@ -53,8 +53,24 @@ export const POST = async (request: NextRequest) => {
         // Mengambil nilai setiap field dari request body
         const { nama_kost, alamat, deskripsi, fasilitas, noHp } = body;
 
+        // Memeriksa apakah nama kost, alamat, dan nomor HP sudah diisi
+        // memeriksa apakah nama_kost kosong(!) atau(||) alamat kosong atau noHP kosong
+        const check = !nama_kost || !alamat || !noHp;
+
+        // Memeriksa apakah ada data yang wajib diisi belum disis pengguna
+        if (check) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Nama kost, alamat, dan nomor HP wajib diisi"
+                },
+                { status: 400 }
+            );
+        }
+
+
     } catch (error) {
         // Menampilkan error POST kost pada terminal
-        console.error("Error POST kost:", error);
+        console.error("Error POST kost:", error); 
     }
 };
