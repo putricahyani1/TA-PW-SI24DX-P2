@@ -81,6 +81,17 @@ export const POST = async (request: NextRequest) => {
             }
         });
 
+        // setelah menambahkan data kost baru, 
+        // sekarang mengirim respons jika data kost berhasil ditambahkan
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kost berhasil ditambahkan",
+                data: kost
+            },
+            { status: 201 }
+        );
+
 
     } catch (error) {
         // Menampilkan error POST kost pada terminal
