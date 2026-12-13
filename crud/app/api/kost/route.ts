@@ -2,7 +2,7 @@
 import { prisma } from "@/lib/prisma";
 // Mengimpor NextResponse untuk mengirim respons API
 // dan NextResponse untuk mengirim respons API
-import { NextRequest, NextResponse} from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // GET: Menampilkan seluruh data kost dari database
 export const GET = async () => {
@@ -29,15 +29,6 @@ export const GET = async () => {
             },
             { status: 200 }
         );
-
-
-
-
-
-
-
-
-
     } catch (error) {
         // Menampilkan error GET kost pada terminal
         console.error("Error GET kost:", error);
@@ -51,4 +42,14 @@ export const GET = async () => {
             { status: 500 }
         );
     } 
+};
+
+// POST: Menambahkan data kost ke database
+export const POST = async (request: NextRequest) => {
+    try {
+
+    } catch (error) {
+        // Menampilkan error POST kost pada terminal
+        console.error("Error POST kost:", error);
+    }
 };
