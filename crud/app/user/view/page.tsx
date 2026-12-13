@@ -9,11 +9,11 @@ export default function ViewUserPage() {
   const [loading, setLoading] = useState(true);
 
   // ambil data waktu halaman pertama dibuka
-  useEffect(() => {
+    useEffect(() => {
     setDataUser([
-      { id: 1, nama: "Budi Santoso", email: "budi@gmail.com" },
-      { id: 2, nama: "Siti Aminah", email: "siti@gmail.com" },
-      { id: 3, nama: "Andi Wijaya", email: "andi@gmail.com" },
+      { id: 1, nama: "Budi Santoso", email: "budi@gmail.com", kamar: "A-01" },
+      { id: 2, nama: "Siti Aminah", email: "siti@gmail.com", kamar: "A-02" },
+      { id: 3, nama: "Andi Wijaya", email: "andi@gmail.com", kamar: "B-01" },
     ]);
     setLoading(false);
   }, []);
