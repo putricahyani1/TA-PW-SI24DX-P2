@@ -35,6 +35,7 @@ export default function ViewUserPage() {
                 <th>No</th>
                 <th>Nama</th>
                 <th>Email</th>
+                 <th>Kamar</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -50,7 +51,9 @@ export default function ViewUserPage() {
                   <td>{index + 1}</td>
                   <td>{item.nama}</td>
                   <td>{item.email}</td>
-                  <td></td>
+                  <td>
+                    <span className="badge bg-kost-cyan text-kost-navy border-none">{item.kamar}</span>
+                  </td>
                 </tr>
               ))}
             </tbody>
