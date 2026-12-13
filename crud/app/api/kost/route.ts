@@ -3,10 +3,12 @@ import { prisma } from "@/lib/prisma";
 // Mengimpor NextResponse untuk mengirim respons API
 import { NextResponse } from "next/server";
 
-// GET: Menampilkan seluruh data kost
+// GET: Menampilkan seluruh data kost dari database
 export const GET = async () => {
     try {
-
+        // Mengambil seluruh data kost dari tabel tb_kost
+        const kost = await prisma.tb_kost.findMany();
+        
     } catch (error) {
         // Menampilkan error GET kost pada terminal
         console.error("Error GET kost:", error);
@@ -19,5 +21,5 @@ export const GET = async () => {
             },
             { status: 500 }
         );
-    }
+    } 
 };
