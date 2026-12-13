@@ -112,7 +112,9 @@ export const POST = async (request: NextRequest) => {
 // PUT: Mengubah data kost yang sudah ada di database
 export const PUT = async (request: NextRequest) => {
     try {
-
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
+        
     } catch (error) {
         // Menampilkan error PUT kost pada terminal
         console.error("Error PUT kost:", error);
