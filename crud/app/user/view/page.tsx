@@ -10,17 +10,14 @@ export default function ViewUserPage() {
 
   // ambil data waktu halaman pertama dibuka
   useEffect(() => {
-    const ambilData = async () => {
-      try {
-        const res = await fetch("/api/user");
-        const hasil = await res.json();
-        // jaga-jaga kalau bentuknya { data: [...] }
-        setDataUser(Array.isArray(hasil) ? hasil : hasil.data ?? []);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
+    setDataUser([
+      { id: 1, nama: "Budi Santoso", email: "budi@gmail.com" },
+      { id: 2, nama: "Siti Aminah", email: "siti@gmail.com" },
+      { id: 3, nama: "Andi Wijaya", email: "andi@gmail.com" },
+    ]);
+    setLoading(false);
+  }, []);
+        
     }
     ambilData();
   }, []);
