@@ -10,5 +10,16 @@ export default function ViewUserPage() {
           <div className="text-2xl font-bold text-kost-navy">Daftar Penghuni</div>
           <button className="btn bg-kost-ungu text-white border-none">Tambah Penghuni</button>
         </div>
-
+    {/* area tabel */}
+        <div className="overflow-x-auto rounded-xl shadow bg-white">
+          <table className="table">
+            <thead className="bg-kost-navy text-kost-putih">
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
       </div>
