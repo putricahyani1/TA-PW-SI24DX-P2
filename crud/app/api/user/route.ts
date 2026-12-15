@@ -363,6 +363,10 @@ export const DELETE = async (request: NextRequest) => {
         // Mengambil data yang dikirim melalui request body
         const body = await request.json();
 
+        // Mengambil nilai ID dari request body
+        const { id } = body;
+
+
 
     } catch (error) {
         // Menampilkan error DELETE kost pada terminal
