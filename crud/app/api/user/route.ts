@@ -360,6 +360,9 @@ export const DELETE = async (request: NextRequest) => {
 // DELETE: Menghapus data kost dari database
 export const DELETE = async (request: NextRequest) => {
     try {
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
+
 
     } catch (error) {
         // Menampilkan error DELETE kost pada terminal
