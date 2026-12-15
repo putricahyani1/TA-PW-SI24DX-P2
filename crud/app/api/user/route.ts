@@ -377,6 +377,14 @@ export const DELETE = async (request: NextRequest) => {
             );
         }
 
+        // Mencari data kost berdasarkan ID yang dikirim
+        const cariKost = await prisma.tb_kost.findUnique({
+            where: {
+                id: Number(id)
+            }
+        });
+
+
 
 
 
