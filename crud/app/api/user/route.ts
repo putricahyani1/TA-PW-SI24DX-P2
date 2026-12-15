@@ -402,6 +402,17 @@ export const DELETE = async (request: NextRequest) => {
             }
         });
 
+        // Mengirim respons jika data kost berhasil dihapus
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kost berhasil dihapus",
+                data: kost
+            },
+            { status: 200 }
+        );
+
+
 
 
 
