@@ -355,3 +355,14 @@ export const DELETE = async (request: NextRequest) => {
         );
     }
 };
+
+
+// DELETE: Menghapus data kost dari database
+export const DELETE = async (request: NextRequest) => {
+    try {
+
+    } catch (error) {
+        // Menampilkan error DELETE kost pada terminal
+        console.error("Error DELETE kost:", error);
+    }
+};
