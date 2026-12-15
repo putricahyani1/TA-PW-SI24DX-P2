@@ -395,7 +395,15 @@ export const DELETE = async (request: NextRequest) => {
             );
         }
 
-        
+        // Menghapus data kost berdasarkan ID
+        const kost = await prisma.tb_kost.delete({
+            where: {
+                id: Number(id)
+            }
+        });
+
+
+
 
     } catch (error) {
         // Menampilkan error DELETE kost pada terminal
