@@ -375,7 +375,7 @@ export const DELETE = async (request: NextRequest) => {
                 },
                 { status: 400 }
             );
-        }
+        }        
 
         // Mencari data kost berdasarkan ID yang dikirim
         const cariKost = await prisma.tb_kost.findUnique({
@@ -384,9 +384,18 @@ export const DELETE = async (request: NextRequest) => {
             }
         });
 
+        // Memeriksa apakah data kost ditemukan
+        if (!cariKost) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Data kost tidak ditemukan"
+                },
+                { status: 404 }
+            );
+        }
 
-
-
+        
 
     } catch (error) {
         // Menampilkan error DELETE kost pada terminal
