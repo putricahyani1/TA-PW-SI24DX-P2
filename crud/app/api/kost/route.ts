@@ -189,3 +189,73 @@ export const PUT = async (request: NextRequest) => {
         );
     }
 };
+
+// DELETE: Menghapus data kost dari database
+export const DELETE = async (request: NextRequest) => {
+    try {
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
+
+        // Mengambil nilai ID dari request body
+        const { id } = body;
+
+        // Memeriksa apakah ID data kost sudah diisi
+        if (!id) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "ID kost wajib diisi"
+                },
+                { status: 400 }
+            );
+        }        
+
+        // Mencari data kost berdasarkan ID yang dikirim
+        const cariKost = await prisma.tb_kost.findUnique({
+            where: {
+                id: Number(id)
+            }
+        });
+
+        // Memeriksa apakah data kost ditemukan
+        if (!cariKost) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Data kost tidak ditemukan"
+                },
+                { status: 404 }
+            );
+        }
+
+        // Menghapus data kost berdasarkan ID
+        const kost = await prisma.tb_kost.delete({
+            where: {
+                id: Number(id)
+            }
+        });
+
+        // Mengirim respons jika data kost berhasil dihapus
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kost berhasil dihapus",
+                data: kost
+            },
+            { status: 200 }
+        );
+      // Menangani kesalahan jika proses DELETE gagal  
+    } catch (error) {
+        // Menampilkan error DELETE kost pada terminal
+        console.error("Error DELETE kost:", error);
+
+         // Mengirim respons jika gagal menghapus data kost
+        return NextResponse.json(
+             {
+            success: false,
+            message: "Gagal menghapus data kost"
+        },
+        { status: 500 }
+    );
+    }
+};
