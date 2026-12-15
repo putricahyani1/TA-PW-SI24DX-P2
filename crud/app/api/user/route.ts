@@ -411,13 +411,18 @@ export const DELETE = async (request: NextRequest) => {
             },
             { status: 200 }
         );
-
-
-
-
-
+      // Menangani kesalahan jika proses DELETE gagal  
     } catch (error) {
         // Menampilkan error DELETE kost pada terminal
         console.error("Error DELETE kost:", error);
+
+         // Mengirim respons jika gagal menghapus data kost
+        return NextResponse.json(
+             {
+            success: false,
+            message: "Gagal menghapus data kost"
+        },
+        { status: 500 }
+    );
     }
 };
