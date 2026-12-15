@@ -366,6 +366,18 @@ export const DELETE = async (request: NextRequest) => {
         // Mengambil nilai ID dari request body
         const { id } = body;
 
+        // Memeriksa apakah ID data kost sudah diisi
+        if (!id) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "ID kost wajib diisi"
+                },
+                { status: 400 }
+            );
+        }
+
+
 
 
     } catch (error) {
