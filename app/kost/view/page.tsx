@@ -1,0 +1,125 @@
+"use client"
+import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+
+// bentuk data kost sesuai tabel tb_kost
+type Kost = {
+  id: number;
+  nama_kost: string;
+  alamat: string;
+  deskripsi: string | null;
+  fasilitas: string | null;
+  noHp: string;
+}
+
+export default function ViewKostPage() {
+
+  // state untuk menyimpan data kost dari API
+  const [dataKost, setDataKost] = useState<Kost[]>([]);
+  // state untuk status loading
+  const [loading, setLoading] = useState(true);
+  // state untuk kata kunci pencarian
+  const [cari, setCari] = useState("");
+
+  // ambil data waktu halaman pertama dibuka
+  useEffect(() => {
+    const ambilData = async () => {
+      try {
+        const res = await fetch("/api/kost");
+        const hasil = await res.json();
+        // data kost ada di hasil.data
+        setDataKost(hasil.data ?? []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    ambilData();
+  }, []);
+
+  // fungsi hapus data kost, id dikirim lewat body sesuai API
+  const handleHapus = async (id: number) => {
+    const yakin = confirm("Yakin mau menghapus data kost ini?");
+    if (!yakin) return;
+
+    const res = await fetch("/api/kost", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id })
+    });
+    const hasil = await res.json();
+
+    if (hasil.success) {
+      // hapus juga dari tampilan tabel
+      setDataKost(dataKost.filter((k) => k.id !== id));
+    } else {
+      alert(hasil.message);
+    }
+  }
+
+  // filter data berdasarkan nama kost atau alamat
+  const dataTampil = dataKost.filter((k) =>
+    k.nama_kost.toLowerCase().includes(cari.toLowerCase()) ||
+    k.alamat.toLowerCase().includes(cari.toLowerCase())
+  );
+
+  return (
+    <div className="min-h-screen bg-kost-putih p-6">
+      <div className="max-w-6xl mx-auto">
+
+        {/* judul halaman */}
+        <div className="flex justify-between items-center mb-6">
+          <div className="text-2xl font-bold text-kost-navy">Daftar Kost</div>
+          <Link href="/kost/add" className="btn bg-kost-ungu text-white border-none">Tambah Kost</Link>
+        </div>
+
+        {/* kolom pencarian */}
+        <input type="text" placeholder="Cari nama kost atau alamat" maxLength={50}
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          className="input w-full sm:w-80 mb-4 focus:outline-none focus:border-kost-ungu focus:ring-2 focus:ring-kost-ungu transition-all duration-200" />
+
+        {/* area tabel */}
+        <div className="overflow-x-auto rounded-xl shadow bg-white">
+          <table className="table">
+            <thead className="bg-kost-navy text-kost-putih">
+              <tr>
+                <th>No</th>
+                <th>Nama Kost</th>
+                <th>Alamat</th>
+                <th>Fasilitas</th>
+                <th>No HP</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loading && (
+                <tr><td colSpan={6} className="text-center">Memuat data...</td></tr>
+              )}
+              {!loading && dataTampil.length === 0 && (
+                <tr><td colSpan={6} className="text-center">Data kost tidak ditemukan</td></tr>
+              )}
+              {dataTampil.map((item, index) => (
+                <tr key={item.id} className="hover:bg-sky-50 transition-all duration-200">
+                  <td>{index + 1}</td>
+                  <td>{item.nama_kost}</td>
+                  <td>{item.alamat}</td>
+                  <td>{item.fasilitas}</td>
+                  <td>{item.noHp}</td>
+                  <td>
+                    <div className="flex gap-2">
+                      <Link href={`/kost/edit?id=${item.id}`} className="btn btn-sm btn-outline">Edit</Link>
+                      <button onClick={() => handleHapus(item.id)} className="btn btn-sm btn-error text-white">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  )
+}
