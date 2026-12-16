@@ -18,6 +18,8 @@ export default function ViewKostPage() {
   const [dataKost, setDataKost] = useState<Kost[]>([]);
   // state untuk status loading
   const [loading, setLoading] = useState(true);
+  // state untuk kata kunci pencarian
+  const [cari, setCari] = useState("");
 
   // ambil data waktu halaman pertama dibuka
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function ViewKostPage() {
     ambilData();
   }, []);
 
-    // fungsi hapus data kost, id dikirim lewat body sesuai API
+  // fungsi hapus data kost, id dikirim lewat body sesuai API
   const handleHapus = async (id: number) => {
     const yakin = confirm("Yakin mau menghapus data kost ini?");
     if (!yakin) return;
@@ -56,6 +58,12 @@ export default function ViewKostPage() {
     }
   }
 
+  // filter data berdasarkan nama kost atau alamat
+  const dataTampil = dataKost.filter((k) =>
+    k.nama_kost.toLowerCase().includes(cari.toLowerCase()) ||
+    k.alamat.toLowerCase().includes(cari.toLowerCase())
+  );
+
   return (
     <div className="min-h-screen bg-kost-putih p-6">
       <div className="max-w-6xl mx-auto">
@@ -65,6 +73,12 @@ export default function ViewKostPage() {
           <div className="text-2xl font-bold text-kost-navy">Daftar Kost</div>
           <Link href="/kost/add" className="btn bg-kost-ungu text-white border-none">Tambah Kost</Link>
         </div>
+
+        {/* kolom pencarian */}
+        <input type="text" placeholder="Cari nama kost atau alamat" maxLength={50}
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          className="input w-full sm:w-80 mb-4 focus:outline-none focus:border-kost-ungu focus:ring-2 focus:ring-kost-ungu transition-all duration-200" />
 
         {/* area tabel */}
         <div className="overflow-x-auto rounded-xl shadow bg-white">
@@ -83,10 +97,10 @@ export default function ViewKostPage() {
               {loading && (
                 <tr><td colSpan={6} className="text-center">Memuat data...</td></tr>
               )}
-              {!loading && dataKost.length === 0 && (
-                <tr><td colSpan={6} className="text-center">Belum ada data kost</td></tr>
+              {!loading && dataTampil.length === 0 && (
+                <tr><td colSpan={6} className="text-center">Data kost tidak ditemukan</td></tr>
               )}
-              {dataKost.map((item, index) => (
+              {dataTampil.map((item, index) => (
                 <tr key={item.id} className="hover:bg-sky-50 transition-all duration-200">
                   <td>{index + 1}</td>
                   <td>{item.nama_kost}</td>
