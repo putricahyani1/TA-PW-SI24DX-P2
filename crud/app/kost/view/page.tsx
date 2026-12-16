@@ -36,6 +36,26 @@ export default function ViewKostPage() {
     ambilData();
   }, []);
 
+    // fungsi hapus data kost, id dikirim lewat body sesuai API
+  const handleHapus = async (id: number) => {
+    const yakin = confirm("Yakin mau menghapus data kost ini?");
+    if (!yakin) return;
+
+    const res = await fetch("/api/kost", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id })
+    });
+    const hasil = await res.json();
+
+    if (hasil.success) {
+      // hapus juga dari tampilan tabel
+      setDataKost(dataKost.filter((k) => k.id !== id));
+    } else {
+      alert(hasil.message);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-kost-putih p-6">
       <div className="max-w-6xl mx-auto">
@@ -73,7 +93,12 @@ export default function ViewKostPage() {
                   <td>{item.alamat}</td>
                   <td>{item.fasilitas}</td>
                   <td>{item.noHp}</td>
-                  <td></td>
+                  <td>
+                    <div className="flex gap-2">
+                      <Link href={`/kost/edit?id=${item.id}`} className="btn btn-sm btn-outline">Edit</Link>
+                      <button onClick={() => handleHapus(item.id)} className="btn btn-sm btn-error text-white">Hapus</button>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
