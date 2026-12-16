@@ -3,6 +3,16 @@ import React, { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 
+// bentuk data kost sesuai tabel tb_kost
+type Kost = {
+  id: number;
+  nama_kost: string;
+  alamat: string;
+  deskripsi: string | null;
+  fasilitas: string | null;
+  noHp: string;
+}
+
 function FormEditKost() {
 
   const router = useRouter();
@@ -24,8 +34,7 @@ function FormEditKost() {
     const ambilData = async () => {
       const res = await fetch("/api/kost");
       const hasil = await res.json();
-      const kost = (hasil.data ?? []).find((k: any) => String(k.id) === id);
-
+      const kost = (hasil.data ?? []).find((k: Kost) => String(k.id) === id);
       if (kost) {
         setNamaKost(kost.nama_kost);
         setAlamat(kost.alamat);
