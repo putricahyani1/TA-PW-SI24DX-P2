@@ -1,8 +1,41 @@
 "use client"
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 
+// bentuk data kost sesuai tabel tb_kost
+type Kost = {
+  id: number;
+  nama_kost: string;
+  alamat: string;
+  deskripsi: string | null;
+  fasilitas: string | null;
+  noHp: string;
+}
+
 export default function ViewKostPage() {
+
+  // state untuk menyimpan data kost dari API
+  const [dataKost, setDataKost] = useState<Kost[]>([]);
+  // state untuk status loading
+  const [loading, setLoading] = useState(true);
+
+  // ambil data waktu halaman pertama dibuka
+  useEffect(() => {
+    const ambilData = async () => {
+      try {
+        const res = await fetch("/api/kost");
+        const hasil = await res.json();
+        // data kost ada di hasil.data
+        setDataKost(hasil.data ?? []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    ambilData();
+  }, []);
+
   return (
     <div className="min-h-screen bg-kost-putih p-6">
       <div className="max-w-6xl mx-auto">
@@ -27,7 +60,22 @@ export default function ViewKostPage() {
               </tr>
             </thead>
             <tbody>
-              {/* isi data nanti diambil dari API */}
+              {loading && (
+                <tr><td colSpan={6} className="text-center">Memuat data...</td></tr>
+              )}
+              {!loading && dataKost.length === 0 && (
+                <tr><td colSpan={6} className="text-center">Belum ada data kost</td></tr>
+              )}
+              {dataKost.map((item, index) => (
+                <tr key={item.id} className="hover:bg-sky-50 transition-all duration-200">
+                  <td>{index + 1}</td>
+                  <td>{item.nama_kost}</td>
+                  <td>{item.alamat}</td>
+                  <td>{item.fasilitas}</td>
+                  <td>{item.noHp}</td>
+                  <td></td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
