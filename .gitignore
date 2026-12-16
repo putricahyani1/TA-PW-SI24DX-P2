@@ -1,0 +1,26 @@
+
+# File environment yang berisi konfigurasi rahasia
+.env*
+
+# Dependensi project
+/node_modules/
+
+# Cache dan hasil build Next.js
+/.next/
+/out/
+/build/
+
+# Konfigurasi deployment Vercel
+.vercel/
+
+# File konfigurasi TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Hasil generate Prisma
+/generated/prisma/
+
+# Folder bantuan AI lokal
+/.agents/
+/.claude/
+/.windsurf/
