@@ -65,25 +65,25 @@ export default function ViewKostPage() {
   );
 
   return (
-    <div className="min-h-screen bg-kost-putih p-6">
+    <div className="min-h-screen bg-[#F5F3E9] p-6">
       <div className="max-w-6xl mx-auto">
 
         {/* judul halaman */}
         <div className="flex justify-between items-center mb-6">
-          <div className="text-2xl font-bold text-kost-navy">Daftar Kost</div>
-          <Link href="/kost/add" className="btn bg-kost-ungu text-white border-none">Tambah Kost</Link>
+          <div className="text-2xl font-bold text-[#24352F]">Daftar Kost</div>
+          <Link href="/kost/add" className="btn bg-[#087F5B] hover:bg-[#066B4D]text-white border-none">Tambah Kost</Link>
         </div>
 
         {/* kolom pencarian */}
         <input type="text" placeholder="Cari nama kost atau alamat" maxLength={50}
           value={cari}
           onChange={(e) => setCari(e.target.value)}
-          className="input w-full sm:w-80 mb-4 focus:outline-none focus:border-kost-ungu focus:ring-2 focus:ring-kost-ungu transition-all duration-200" />
+          className="input w-full sm:w-80 mb-4 bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-2 focus:ring-[#20A879] transition-all duration-200" />
 
         {/* area tabel */}
         <div className="overflow-x-auto rounded-xl shadow bg-white">
           <table className="table">
-            <thead className="bg-kost-navy text-kost-putih">
+            <thead className="bg-[#087F5B] text-white">
               <tr>
                 <th>No</th>
                 <th>Nama Kost</th>
@@ -101,8 +101,7 @@ export default function ViewKostPage() {
                 <tr><td colSpan={6} className="text-center">Data kost tidak ditemukan</td></tr>
               )}
               {dataTampil.map((item, index) => (
-                <tr key={item.id} className="hover:bg-sky-50 transition-all duration-200">
-                  <td>{index + 1}</td>
+              <tr key={item.id} className="hover:bg-[#F0F7F3] transition-all duration-200">                  <td>{index + 1}</td>
                   <td>{item.nama_kost}</td>
                   <td>{item.alamat}</td>
                   <td>{item.fasilitas}</td>
