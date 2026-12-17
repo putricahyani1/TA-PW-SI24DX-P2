@@ -71,7 +71,7 @@ export default function ViewKostPage() {
         {/* judul halaman */}
         <div className="flex justify-between items-center mb-6">
           <div className="text-2xl font-bold text-[#24352F]">Daftar Kost</div>
-          <Link href="/kost/add" className="btn bg-[#087F5B] hover:bg-[#066B4D]text-white border-none">Tambah Kost</Link>
+          <Link href="/kost/add" className="btn bg-[#087F5B] hover:bg-[#066B4D] text-white border-none">Tambah Kost</Link>
         </div>
 
         {/* kolom pencarian */}
