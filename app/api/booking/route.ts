@@ -228,3 +228,72 @@ export const PUT = async (request: NextRequest) => {
   }
 };
 
+
+// DELETE: Menghapus data booking berdasarkan ID
+export const DELETE = async (request: NextRequest) => {
+  try {
+    // Mengambil ID booking dari request body
+    const body = await request.json();
+    const { id } = body;
+
+    // Memeriksa apakah ID sudah diisi
+    if (!id) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "ID booking harus diisi",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Mencari data booking berdasarkan ID
+    const cariBooking = await prisma.tb_booking.findUnique({
+      where: { id: Number(id) },
+    });
+
+    // Memeriksa apakah data booking ditemukan
+    if (!cariBooking) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data booking tidak ditemukan",
+        },
+        { status: 404 },
+      );
+    }
+
+    // Menghapus data booking berdasarkan ID
+    await prisma.tb_booking.delete({
+      where: { id: Number(id) },
+    });
+
+    // Mengirimkan response jika data booking berhasil dihapus
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Data booking berhasil dihapus",
+        meta: {
+          code: 200,
+          status: "success",
+          timestamp: new Date().toISOString(),
+        },
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    // Menampilkan pesan error pada terminal jika gagal menghapus data booking
+    console.error("Error DELETE booking:", error);
+
+    // Mengirimkan response jika gagal menghapus data booking
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Gagal menghapus data booking",
+      },
+      { status: 500 },
+    );
+  }
+};
+
+
