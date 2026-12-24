@@ -1,4 +1,3 @@
-
 // Mengimpor Prisma untuk mengakses database
 import { prisma } from "@/lib/prisma";
 // Mengimpor NextRequest dan NextResponse untuk mengelola request dan response API
@@ -129,7 +128,7 @@ export const POST = async (request: NextRequest) => {
 };
 
 
-// PUT: Mengubah data booking berdasarkan ID
+ // PUT: Mengubah data booking berdasarkan ID
 export const PUT = async (request: NextRequest) => {
   try {
     // Mengambil data yang dikirim melalui request body
@@ -148,7 +147,7 @@ export const PUT = async (request: NextRequest) => {
       status,
     } = body;
 
-    // Memeriksa apakah ID dan data wajib sudah diisi
+    // Memeriksa apakah seluruh data wajib sudah diisi
     const check =
       !id ||
       !nama_pemesan ||
@@ -156,8 +155,8 @@ export const PUT = async (request: NextRequest) => {
       !nama_kost ||
       !nomor_kamar ||
       !tanggal_masuk ||
-      !lama_sewa ||
-      !total_harga ||
+      lama_sewa === undefined ||
+      total_harga === undefined ||
       !status;
 
     // Mengirimkan response jika ada data wajib yang belum diisi
@@ -171,35 +170,112 @@ export const PUT = async (request: NextRequest) => {
       );
     }
 
-    // Mencari data booking berdasarkan ID
-    const cariBooking = await prisma.tb_booking.findUnique({
-      where: { id: Number(id) },
-    });
-
-    // Memeriksa apakah data booking ditemukan
-    if (!cariBooking) {
+    // Memeriksa apakah lama sewa dan total harga berupa angka positif
+    if (
+      !Number.isInteger(Number(lama_sewa)) ||
+      Number(lama_sewa) <= 0 ||
+      !Number.isInteger(Number(total_harga)) ||
+      Number(total_harga) <= 0
+    ) {
       return NextResponse.json(
         {
           success: false,
-          message: "Data booking tidak ditemukan",
+          message: "Lama sewa dan total harga harus berupa angka positif",
         },
-        { status: 404 },
+        { status: 400 },
       );
     }
 
-    // Mengubah data booking berdasarkan ID
-    const booking = await prisma.tb_booking.update({
-      where: { id: Number(id) },
-      data: {
-        nama_pemesan,
-        noHp,
-        nama_kost,
-        nomor_kamar,
-        tanggal_masuk: new Date(tanggal_masuk),
-        lama_sewa: Number(lama_sewa),
-        total_harga: Number(total_harga),
-        status,
-      },
+    // Memeriksa apakah status booking sesuai dengan pilihan yang tersedia
+    if (!["Menunggu", "Diterima", "Ditolak", "Dibatalkan"].includes(status)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Status booking tidak valid",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Mengubah data booking dan stok kamar dalam satu transaksi
+    const booking = await prisma.$transaction(async (tx) => {
+      // Mencari data booking berdasarkan ID
+      const cariBooking = await tx.tb_booking.findUnique({
+        where: { id: Number(id) },
+      });
+
+      // Memeriksa apakah data booking ditemukan
+      if (!cariBooking) {
+        throw new Error("BOOKING_NOT_FOUND");
+      }
+
+      // Mencari kamar berdasarkan ID kamar milik booking
+      const cariKamar = await tx.tb_kamar.findUnique({
+        where: {
+          id_kamar: cariBooking.id_kamar,
+        },
+      });
+
+      // Memeriksa apakah data kamar ditemukan
+      if (!cariKamar) {
+        throw new Error("KAMAR_NOT_FOUND");
+      }
+
+      // Mengurangi stok jika booking berubah dari Menunggu menjadi Diterima
+      if (
+        cariBooking.status !== "Diterima" &&
+        status === "Diterima"
+      ) {
+        // Memeriksa apakah stok kamar masih tersedia
+        if (cariKamar.stok <= 0) {
+          throw new Error("STOK_HABIS");
+        }
+
+        // Mengurangi stok kamar sebanyak satu
+        await tx.tb_kamar.update({
+          where: {
+            id_kamar: cariBooking.id_kamar,
+          },
+          data: {
+            stok: {
+              decrement: 1,
+            },
+          },
+        });
+      }
+
+      // Mengembalikan stok jika booking Diterima kemudian Dibatalkan
+      if (
+        cariBooking.status === "Diterima" &&
+        status === "Dibatalkan"
+      ) {
+        // Menambahkan kembali stok kamar sebanyak satu
+        await tx.tb_kamar.update({
+          where: {
+            id_kamar: cariBooking.id_kamar,
+          },
+          data: {
+            stok: {
+              increment: 1,
+            },
+          },
+        });
+      }
+
+      // Mengubah data booking berdasarkan ID
+      return await tx.tb_booking.update({
+        where: { id: Number(id) },
+        data: {
+          nama_pemesan,
+          noHp,
+          nama_kost,
+          nomor_kamar,
+          tanggal_masuk: new Date(tanggal_masuk),
+          lama_sewa: Number(lama_sewa),
+          total_harga: Number(total_harga),
+          status,
+        },
+      });
     });
 
     // Mengirimkan response jika data booking berhasil diubah
@@ -219,6 +295,30 @@ export const PUT = async (request: NextRequest) => {
   } catch (error) {
     // Menampilkan pesan error pada terminal jika gagal mengubah data booking
     console.error("Error PUT booking:", error);
+
+    // Mengirimkan response sesuai jenis kesalahan
+    if (error instanceof Error) {
+      if (error.message === "BOOKING_NOT_FOUND") {
+        return NextResponse.json(
+          { success: false, message: "Data booking tidak ditemukan" },
+          { status: 404 },
+        );
+      }
+
+      if (error.message === "KAMAR_NOT_FOUND") {
+        return NextResponse.json(
+          { success: false, message: "Data kamar tidak ditemukan" },
+          { status: 404 },
+        );
+      }
+
+      if (error.message === "STOK_HABIS") {
+        return NextResponse.json(
+          { success: false, message: "Stok kamar sudah habis" },
+          { status: 400 },
+        );
+      }
+    }
 
     // Mengirimkan response jika gagal mengubah data booking
     return NextResponse.json(
@@ -298,5 +398,4 @@ export const DELETE = async (request: NextRequest) => {
     );
   }
 };
-
 
