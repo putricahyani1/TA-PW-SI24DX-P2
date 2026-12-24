@@ -18,10 +18,16 @@ export default function AddPage() {
         <input type="text" placeholder="Masukkan nomor kamar" className="input input-bordered w-full" />
       </div>
 
-            {/* Input tipe kamar */}
+        {/* Input tipe kamar */}
       <div>
         <label>Tipe Kamar</label>
         <input type="text" placeholder="Masukkan tipe kamar" className="input input-bordered w-full" />
+      </div>
+
+        {/* Input harga */}
+      <div>
+        <label>Harga</label>
+        <input type="text" placeholder="Masukkan harga kamar" className="input input-bordered w-full" />
       </div>
 
     </div>
