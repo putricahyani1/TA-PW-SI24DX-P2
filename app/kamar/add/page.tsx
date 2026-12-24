@@ -85,70 +85,113 @@ export default function AddPage() {
     };
 
     return (
+    <>
         <div className="min-h-screen bg-[#F5F3E9] p-6">
-        <div className="container mx-auto p-5">
-        
-            {/* Judul halaman */}
-            <h1 className="text-2xl font-bold text-[#24352F] mb-6">Tambah Data Kamar</h1>
+        <div className="max-w-4xl mx-auto">
 
-                {/* Form tambah data kamar */}
-            <div className="bg-white rounded-xl shadow p-6">
+            {/* judul halaman */}
+            <div className="text-xl font-bold text-[#24352F] mb-5">Tambah Data Kamar</div>
 
-            {/* Input nomor kamar */}
-            <div className="mb-4">
-                <label className="block mb-2">Nomor Kamar</label>
-                <input type="text" placeholder="Masukkan nomor kamar" 
-                className="input w-full bg-white border-gray-200" />
+            {/* area form tambah data */}
+            <div className="bg-white rounded-xl shadow p-6 grid sm:grid-cols-2 grid-cols-1 gap-4">
+            {/* input nomor kamar */}
+            <div className="grid grid-rows-2 gap-0">
+                <div>Nomor Kamar</div>
+
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Isi Nomor Kamar"
+                    maxLength={10}
+                    value={nomor_kamar}
+                    onChange={(e) => setNomorKamar(e.target.value)}
+                    className="input w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879] transition-all duration-200"
+                    />
+                </div>
             </div>
 
-            {/* Input tipe kamar */}
-            <div className="mb-4">
-                <label className="block mb-2">Tipe Kamar</label>
-                <input type="text" placeholder="Masukkan tipe kamar" 
-                className="input w-full bg-white border-gray-200" />
+            {/* input tipe kamar */}
+            <div className="grid grid-rows-2 gap-0">
+                <div>Tipe Kamar</div>
+
+                <div>
+                <input
+                    type="text"
+                    placeholder="Isi Tipe Kamar"
+                    maxLength={50}
+                    value={tipe_kamar}
+                    onChange={(e) => setTipeKamar(e.target.value)}
+                    className="input w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879] transition-all duration-200"
+                />
+                </div>
             </div>
 
-            {/* Input harga */}
-            <div className="mb-4">
-                <label className="block mb-2">Harga</label>
-                <input type="text" placeholder="Masukkan harga kamar" 
-                className="input w-full bg-white border-gray-200" />
+            {/* input harga kamar */}
+            <div className="grid grid-rows-2 gap-0">
+                <div>Harga Kamar</div>
+
+                <div>
+                <input
+                    type="text"
+                    placeholder="Isi Harga Kamar"
+                    maxLength={10}
+                    value={harga}
+                    onChange={handleInputHarga}
+                    className="input w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879] transition-all duration-200"
+                />
+                </div>
             </div>
 
-            {/* Input stok */}
-            <div className="mb-4">
-                <label className="block mb-2">Stok</label>
-                <input type="text" placeholder="Masukkan jumlah kamar" 
-                className="input w-full bg-white border-gray-200" />
+            {/* input stok kamar */}
+            <div className="grid grid-rows-2 gap-0">
+                <div>Stok Kamar</div>
+
+                <div>
+                <input
+                    type="text"
+                    placeholder="Isi Stok Kamar"
+                    maxLength={10}
+                    value={stok}
+                    onChange={handleInputStok}
+                    className="input w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879] transition-all duration-200"
+                />
+                </div>
             </div>
 
-            {/* Input fasilitas */}
-            <div className="mb-4">
-                <label className="block mb-2">Fasilitas</label>
-                <input type="text" placeholder="Masukkan fasilitas kamar" 
-                className="input w-full bg-white border-gray-200" />
+            {/* input fasilitas kamar */}
+            <div className="grid grid-rows-2 gap-0">
+                <div>Fasilitas Kamar</div>
+
+                <div>
+                <input
+                    type="text"
+                    placeholder="Isi Fasilitas Kamar"
+                    maxLength={255}
+                    value={fasilitas}
+                    onChange={(e) => setFasilitas(e.target.value)}
+                    className="input w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879] transition-all duration-200"
+                />
+                </div>
             </div>
 
-            {/* Pilihan status */}
-            <div className="mb-4">
-                <label className="block mb-2">Status</label>
-                <select className="select select-bordered w-full">
-                <option value="Tersedia">Tersedia</option>
-                <option value="Penuh">Penuh</option>
+            {/* pilihan status kamar */}
+            <div className="grid grid-rows-2 gap-0">
+                <div>Status Kamar</div>
+
+                <div>
+                <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                    className="select w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879]"
+                >
+                    <option value="Tersedia">Tersedia</option>
+                    <option value="Penuh">Penuh</option>
                 </select>
+                </div>
             </div>
-
-            {/* Tombol aksi */}
-            <div className="flex gap-2 mt-6">
-            <button className="btn bg-[#087F5B] hover:bg-[#066B4D] text-white border-none">Simpan</button>
-            <button className="btn btn-error">Batal</button>
-            </div>
+         </div>
         </div>
-
-        
-
-
-        </div>
-    </div>
-    );
+     </div>
+    </>
+  );
 }
