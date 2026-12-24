@@ -42,3 +42,75 @@ export const GET = async () => {
         );
     }
 };
+
+
+// POST: Menambahkan data kamar ke database
+export const POST = async (request: NextRequest) => {
+    try {
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
+
+        // Mengambil nilai setiap field dari request body
+        const { nomor_kamar, tipe_kamar, harga, stok, fasilitas, status } = body;
+
+        // Memeriksa apakah nomor kamar, harga, stok, dan status sudah diisi
+        const check = !nomor_kamar || harga === undefined || stok === undefined || !status;
+
+        // Memeriksa apakah ada data wajib yang belum diisi pengguna
+        if (check) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Nomor kamar, harga, stok, dan status wajib diisi"
+                },
+                { status: 400 }
+            );
+        }
+
+        // Memeriksa apakah harga dan stok berupa angka
+        if (!Number.isInteger(Number(harga)) || !Number.isInteger(Number(stok))) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Harga dan stok harus berupa angka"
+                },
+                { status: 400 }
+            );
+        }
+
+        // Menambahkan data kamar baru ke tabel tb_kamar
+        const kamar = await prisma.tb_kamar.create({
+            data: {
+                nomor_kamar,
+                tipe_kamar,
+                harga: Number(harga),
+                stok: Number(stok),
+                fasilitas,
+                status
+            }
+        });
+
+        // Mengirim respons jika data kamar berhasil ditambahkan
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kamar berhasil ditambahkan",
+                data: kamar
+            },
+            { status: 201 }
+        );
+
+    } catch (error) {
+        // Menampilkan error POST kamar pada terminal
+        console.error("Error POST kamar:", error);
+
+        // Mengirim respons jika gagal menambahkan data kamar
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal menambahkan data kamar"
+            },
+            { status: 500 }
+        );
+    }
+};
