@@ -50,8 +50,14 @@ export default function AddPage() {
           <option value="Penuh">Penuh</option>
         </select>
       </div>
-
     </div>
+
+    {/* Tombol aksi */}
+    <div className="mt-5 flex gap-2">
+      <button className="btn btn-primary">Simpan</button>
+      <button className="btn btn-error">Batal</button>
+    </div>
+
   </div>
 );
 }
