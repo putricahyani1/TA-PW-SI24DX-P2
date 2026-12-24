@@ -40,7 +40,7 @@ model tb_kost {
 
 // buat model/tabel kamar
 model tb_kamar {
-  id          Int     @id @default(autoincrement()) // ID kamar
+  id_kamar    Int     @id @default(autoincrement()) // ID kamar
   nomor_kamar String  @db.VarChar(20) // Nomor atau nama kamar
   tipe_kamar  String? @db.VarChar(50) // Tipe kamar, boleh kosong
   harga       Int     // Harga sewa kamar
@@ -53,6 +53,7 @@ model tb_kamar {
 // buat model/tabel booking
 model tb_booking {
   id              Int      @id @default(autoincrement()) // ID booking
+  id_kamar        Int       
   nama_pemesan    String   @db.VarChar(100) // Nama pencari kost
   noHp            String   @db.VarChar(15) // Nomor HP pemesan
   nama_kost       String   @db.VarChar(100) // Nama kost yang dipesan
