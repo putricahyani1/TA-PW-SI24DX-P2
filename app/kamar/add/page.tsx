@@ -4,8 +4,10 @@ import React from "react";
 
 export default function AddPage() {
   return (
-    <div>
-      <h1>Tambah Data Kamar</h1>
-    </div>
-  );
+  <div className="container mx-auto p-5">
+    {/* Judul halaman */}
+    <h1 className="text-2xl font-bold mb-5">Tambah Data Kamar</h1>
+
+  </div>
+);
 }
