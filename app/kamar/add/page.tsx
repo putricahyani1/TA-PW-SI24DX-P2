@@ -5,103 +5,103 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function AddPage() {
-    // buat state untuk input data kamar
-    const [nomor_kamar, setNomorKamar] = useState("");
-    const [tipe_kamar, setTipeKamar] = useState("");
-    const [harga, setHarga] = useState("");
-    const [stok, setStok] = useState("");
-    const [fasilitas, setFasilitas] = useState("");
-    const [status, setStatus] = useState("Tersedia");
-    // buat state untuk toast (notifikasi)
-    const [showToast, setShowToast] = useState(false);
-    // buat state untuk hasil response API
-    const [response, setResponse] = useState("");
-    const [success, setSuccess] = useState(false);
+  // buat state untuk input data kamar
+  const [nomor_kamar, setNomorKamar] = useState("");
+  const [tipe_kamar, setTipeKamar] = useState("");
+  const [harga, setHarga] = useState("");
+  const [stok, setStok] = useState("");
+  const [fasilitas, setFasilitas] = useState("");
+  const [status, setStatus] = useState("Tersedia");
+  // buat state untuk toast (notifikasi)
+  const [showToast, setShowToast] = useState(false);
+  // buat state untuk hasil response API
+  const [response, setResponse] = useState("");
+  const [success, setSuccess] = useState(false);
 
-    // atur waktu delay toast dengan useEffect
-    useEffect(() => {
-      // jika showToast = false
-      if (!showToast) return;
+  // atur waktu delay toast dengan useEffect
+  useEffect(() => {
+    // jika showToast = false
+    if (!showToast) return;
 
-      // jika showToast = true
-      const timer = setTimeout(() => {
-        // hilangkan toast setelah 3 detik
-        // 1000 = 1 detik
-        setShowToast(false);
-      }, 3000);
+    // jika showToast = true
+    const timer = setTimeout(() => {
+      // hilangkan toast setelah 3 detik
+      // 1000 = 1 detik
+      setShowToast(false);
+    }, 3000);
 
-      // bersihkan timer
-      return () => clearTimeout(timer);
-    }, [showToast]);
+    // bersihkan timer
+    return () => clearTimeout(timer);
+  }, [showToast]);
 
-    // buat fungsi untuk isi harga hanya angka
-    const handleInputHarga = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
-      // regex untuk hanya angka
-      const regex = /^[0-9]*$/;
-      if (regex.test(value)) {
-        setHarga(value);
-      }
-    };
+  // buat fungsi untuk isi harga hanya angka
+  const handleInputHarga = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    // regex untuk hanya angka
+    const regex = /^[0-9]*$/;
+    if (regex.test(value)) {
+      setHarga(value);
+    }
+  };
 
-    // buat fungsi untuk isi stok hanya angka
-    const handleInputStok = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
-      // regex untuk hanya angka
-      const regex = /^[0-9]*$/;
-      if (regex.test(value)) {
-        setStok(value);
-      }
-    };
+  // buat fungsi untuk isi stok hanya angka
+  const handleInputStok = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    // regex untuk hanya angka
+    const regex = /^[0-9]*$/;
+     if (regex.test(value)) {
+      setStok(value);
+    }
+  };
 
-    // buat fungsi untuk simpan data kamar
-    const handleSave = () => {
-    // alert(kode);
-    axios
-      .post("http://localhost:3000/api/kamar", {
-        nomor_kamar: nomor_kamar,
-        tipe_kamar: tipe_kamar,
-        harga: Number(harga),
-        stok: Number(stok),
-        fasilitas: fasilitas,
-        status: status,
-      })
-      .then((response) => {
-        // ambil key "message"
-        setResponse(response.data.message);
+  // buat fungsi untuk simpan data kamar
+  const handleSave = () => {
+  // alert(kode);
+  axios
+    .post("http://localhost:3000/api/kamar", {
+      nomor_kamar: nomor_kamar,
+      tipe_kamar: tipe_kamar,
+      harga: Number(harga),
+      stok: Number(stok),
+      fasilitas: fasilitas,
+      status: status,
+    })
+    .then((response) => {
+      // ambil key "message"
+      setResponse(response.data.message);
 
-        // ambil key "success"
-        setSuccess(response.data.success);
-      })
-      .catch((error) => {
-        // ambil key "message"
-        setResponse(error.response.data.message);
+      // ambil key "success"
+      setSuccess(response.data.success);
+    })
+    .catch((error) => {
+      // ambil key "message"
+      setResponse(error.response.data.message);
 
-        // ambil key "success"
-        setSuccess(error.response.data.success);
-      })
-      .finally(() => {
-        // tampilkan toast
-        setShowToast(true);
-      });
-    };
+      // ambil key "success"
+      setSuccess(error.response.data.success);
+    })
+    .finally(() => {
+      // tampilkan toast
+      setShowToast(true);
+    });
+  };
 
-    return (
-    <>
-      <div className="min-h-screen bg-[#F5F3E9] p-6">
-      <div className="max-w-4xl mx-auto">
-      {/* judul halaman */}
-        <div className="text-xl font-bold text-[#24352F] mb-5">Tambah Data Kamar</div>
+  return (
+  <>
+    <div className="min-h-screen bg-[#F5F3E9] p-6">
+    <div className="max-w-4xl mx-auto">
+    {/* judul halaman */}
+      <div className="text-xl font-bold text-[#24352F] mb-5">Tambah Data Kamar</div>
 
-        {/* area form tambah data */}
-        <div className="bg-white rounded-xl shadow p-6 grid sm:grid-cols-2 grid-cols-1 gap-4">
-          {/* input nomor kamar */}
-          <div className="grid grid-rows-2 gap-0">
-            <div>Nomor Kamar</div>
+      {/* area form tambah data */}
+      <div className="bg-white rounded-xl shadow p-6 grid sm:grid-cols-2 grid-cols-1 gap-4">
+        {/* input nomor kamar */}
+        <div className="grid grid-rows-2 gap-0">
+          <div>Nomor Kamar</div>
 
-            <div>
-              <input
-                type="text"
+          <div>
+            <input
+              type="text"
                 placeholder="Isi Nomor Kamar"
                 maxLength={10}
                 value={nomor_kamar}
