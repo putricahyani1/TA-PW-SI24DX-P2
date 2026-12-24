@@ -52,6 +52,7 @@ export const POST = async (request: NextRequest) => {
 
     // Mengambil masing-masing data booking dari request body
     const {
+      id_kamar,
       nama_pemesan,
       noHp,
       nama_kost,
@@ -63,6 +64,7 @@ export const POST = async (request: NextRequest) => {
 
     // Memeriksa apakah seluruh data wajib sudah diisi
     const check =
+      !id_kamar ||
       !nama_pemesan ||
       !noHp ||
       !nama_kost ||
@@ -85,6 +87,7 @@ export const POST = async (request: NextRequest) => {
     // Menambahkan data booking baru ke tabel tb_booking
     const booking = await prisma.tb_booking.create({
       data: {
+        id_kamar: Number(id_kamar),
         nama_pemesan,
         noHp,
         nama_kost,
