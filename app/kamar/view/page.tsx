@@ -1,11 +1,11 @@
 "use client";
 
-// Mengimpor React dan useState untuk mengelola data kamar
-import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
-// Membuat tipe data kamar
-type Kamar = {
+// Membuat interface untuk tipe data kamar
+interface Kamar {
   id: number;
   nomor_kamar: string;
   tipe_kamar: string;
@@ -13,36 +13,63 @@ type Kamar = {
   stok: number;
   fasilitas: string;
   status: string;
-};
+}
 
-// Halaman untuk menampilkan data kamar
-const ViewKamar = () => {
-  // Menyimpan data kamar dari database
+export default function ViewKamar() {
+  // Menyimpan data kamar dari API
   const [dataKamar, setDataKamar] = useState<Kamar[]>([]);
 
-  // Mengambil seluruh data kamar dari API
-  const getKamar = async () => {
-    await axios
-      .get("http://localhost:3000/api/kamar")
-      .then((response) => {
-        setDataKamar(response.data.data);
-      });
-  };
+  // Menggunakan router untuk berpindah halaman
+  const router = useRouter();
 
-  // Menjalankan fungsi getKamar saat halaman pertama kali dibuka
+  // Mengambil data kamar dari API
   useEffect(() => {
+    // Fungsi untuk menampilkan data kamar
+    const getKamar = async () => {
+      const response = await axios.get("http://localhost:3000/api/kamar");
+      // Menyimpan data API ke dalam state
+      setDataKamar(response.data.data);
+    };
+
+    // Memanggil fungsi getKamar
     getKamar();
   }, []);
 
-return (
-  <div className="min-h-screen bg-[#F5F3E9] p-6">
-    <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-md p-8">
-      <h1 className="text-2xl font-bold text-[#24352F] mb-6">Data Kamar</h1>
+  // Fungsi untuk membuka halaman Edit
+  const handleEdit = (id: number) => {
+    sessionStorage.setItem("idKamar", String(id));
+    router.push("/kamar/edit");
+  };
 
-      <div className="overflow-x-auto">
-        <table className="table w-full">
+  // Fungsi untuk menghapus data kamar
+  const handleDelete = async (id: number) => {
+    if (confirm("Apakah kamu yakin ingin menghapus data kamar ini?")) {
+      await axios.delete("http://localhost:3000/api/kamar", {
+        data: { id: id },
+      });
+
+      // Memperbarui tampilan data kamar
+      const response = await axios.get(
+        "http://localhost:3000/api/kamar"
+      );
+      setDataKamar(response.data.data);
+    }
+  };
+
+  // Fungsi untuk format rupiah
+  const formatRupiah = (angka: number) => {
+    return new Intl.NumberFormat("id-ID").format(angka);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F5F3E9] p-6">
+      <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-md p-8">
+        <h1 className="text-2xl font-bold text-[#24352F] mb-6">Data Kamar</h1>
+
+        <div className="overflow-x-auto">
+          <table className="table w-full">
           <thead>
-            <tr className="bg-[#087F5B] text-white">
+            <tr className="bg-[#087F5B] text-white text-center">
               <th>No</th>
               <th>Nomor Kamar</th>
               <th>Tipe Kamar</th>
@@ -54,22 +81,23 @@ return (
             </tr>
           </thead>
 
-          <tbody>
+            <tbody>
+            {/*index adalah nomor urutan posisi data dalam array. */}
             {dataKamar.map((kamar, index) => (
-              <tr key={kamar.id}>
-                <td>{index + 1}</td>
+              <tr key={kamar.id} className="hover:bg-amber-100">
+                <td className="text-center">{index + 1}</td>
                 <td>{kamar.nomor_kamar}</td>
                 <td>{kamar.tipe_kamar}</td>
-                <td>{kamar.harga}</td>
-                <td>{kamar.stok}</td>
+                <td className="text-right">{formatRupiah(kamar.harga)}</td>
+                <td className="text-center">{kamar.stok}</td>
                 <td>{kamar.fasilitas}</td>
-                <td>{kamar.status}</td>
+                <td className="text-center">{kamar.status}</td>
                 <td>
-                <div className="flex gap-2">
-                  <button className="btn btn-sm bg-[#087F5B] text-white hover:bg-[#066B4D]">Edit</button>
-                  <button className="btn btn-sm btn-error text-white">Hapus</button>
-                </div>
-              </td>
+                  <div className="flex gap-2">
+                    <button onClick={() => handleEdit(kamar.id)}className="btn btn-sm bg-[#087F5B] text-white hover:bg-[#066B4D]">Edit</button>
+                    <button onClick={() => handleDelete(kamar.id)}className="btn btn-sm btn-error text-white">Hapus</button>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -77,9 +105,5 @@ return (
       </div>
     </div>
   </div>
-);
-
-};
-
-// Mengekspor halaman View Kamar
-export default ViewKamar;
+  );
+}
