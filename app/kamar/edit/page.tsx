@@ -119,6 +119,17 @@ export default function EditPage() {
           value={harga}
           onChange={(e) => setHarga(e.target.value)}
         />
+      </div>
+
+      {/* input stok */}
+      <div className="mb-4">
+        <label className="block mb-2 text-[#24352F]">Stok</label>
+        <input
+          type="text"
+          className="input input-bordered w-full"
+          value={stok}
+          onChange={(e) => setStok(e.target.value)}
+        />
       </div>      
 
 
