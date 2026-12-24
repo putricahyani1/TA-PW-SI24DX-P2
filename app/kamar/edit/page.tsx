@@ -23,7 +23,21 @@ export default function EditPage() {
   const [response, setResponse] = useState("");
   const [success, setSuccess] = useState(false);
 
-    // mengambil id kamar dari URL
+  // fungsi untuk membatasi input harga hanya angka
+  const handleInputHarga = (value: string) => {
+    if (/^[0-9]*$/.test(value)) {
+      setHarga(value);
+    }
+  };
+
+  // fungsi untuk membatasi input stok hanya angka
+  const handleInputStok = (value: string) => {
+    if (/^[0-9]*$/.test(value)) {
+      setStok(value);
+    }
+  };
+
+  // mengambil id kamar dari URL
   useEffect(() => {
     const parameter = new URLSearchParams(window.location.search);
     const idKamar = parameter.get("id");
@@ -81,12 +95,10 @@ export default function EditPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F3E9] p-6">
-      <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-8"></div>
+      <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-8">
 
       {/* judul halaman */}
-      <h1 className="text-2xl font-bold text-[#24352F] mb-6">
-        Edit Data Kamar
-      </h1>
+      <h1 className="text-2xl font-bold text-[#24352F] mb-6">Edit Data Kamar</h1>
 
       {/* input nomor kamar */}
       <div className="mb-4">
@@ -117,7 +129,7 @@ export default function EditPage() {
           type="text"
           className="input input-bordered w-full"
           value={harga}
-          onChange={(e) => setHarga(e.target.value)}
+          onChange={(e) => handleInputHarga(e.target.value)}
         />
       </div>
 
@@ -128,11 +140,40 @@ export default function EditPage() {
           type="text"
           className="input input-bordered w-full"
           value={stok}
-          onChange={(e) => setStok(e.target.value)}
+          onChange={(e) => handleInputStok(e.target.value)}
         />
-      </div>      
+      </div>
+      
+      {/* input fasilitas */}
+      <div className="mb-4">
+        <label className="block mb-2 text-[#24352F]">Fasilitas</label>
+          <input
+          type="text"
+          className="input input-bordered w-full"
+          value={fasilitas}
+          onChange={(e) => setFasilitas(e.target.value)}
+        />
+      </div>
+      
+      {/* input status */}
+      <div className="mb-6">
+        <label className="block mb-2 text-[#24352F]">Status</label>
+        <select 
+          className="select select-bordered w-full"
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}>
+            <option value="Tersedia">Tersedia</option>
+            <option value="Tidak Tersedia">Tidak Tersedia</option>
+        </select>
+      </div>
 
+      {/* tombol simpan dan batal */}
+      <div className="flex gap-3">
+        <button onClick={handleSave}className="btn bg-[#087F5B] hover:bg-[#066B4D] text-white border-none flex-1">Simpan Perubahan</button>         
 
+      <Link href="/kamar/view" className="btn btn-outline flex-1">Batal</Link>
+     </div>
+     </div>
     </div>    
   );
 }
