@@ -208,3 +208,74 @@ export const PUT = async (request: NextRequest) => {
     }
 };
 
+
+// DELETE: Menghapus data kamar dari database
+export const DELETE = async (request: NextRequest) => {
+    try {
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
+
+        // Mengambil nilai ID dari request body
+        const { id } = body;
+
+        // Memeriksa apakah ID data kamar sudah diisi
+        if (!id) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "ID kamar wajib diisi"
+                },
+                { status: 400 }
+            );
+        }
+
+        // Mencari data kamar berdasarkan ID yang dikirim
+        const cariKamar = await prisma.tb_kamar.findUnique({
+            where: {
+                id: Number(id)
+            }
+        });
+
+        // Memeriksa apakah data kamar ditemukan
+        if (!cariKamar) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Data kamar tidak ditemukan"
+                },
+                { status: 404 }
+            );
+        }
+
+        // Menghapus data kamar berdasarkan ID
+        const kamar = await prisma.tb_kamar.delete({
+            where: {
+                id: Number(id)
+            }
+        });
+
+        // Mengirim respons jika data kamar berhasil dihapus
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kamar berhasil dihapus",
+                data: kamar
+            },
+            { status: 200 }
+        );
+
+    } catch (error) {
+        // Menampilkan error DELETE kamar pada terminal
+        console.error("Error DELETE kamar:", error);
+
+        // Mengirim respons jika gagal menghapus data kamar
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal menghapus data kamar"
+            },
+            { status: 500 }
+        );
+    }
+};
+
