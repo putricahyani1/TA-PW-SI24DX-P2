@@ -22,7 +22,17 @@ export default function EditPage() {
   const [showToast, setShowToast] = useState(false);
   const [response, setResponse] = useState("");
   const [success, setSuccess] = useState(false);
-  
+
+    // mengambil id kamar dari URL
+  useEffect(() => {
+    const parameter = new URLSearchParams(window.location.search);
+    const idKamar = parameter.get("id");
+
+    if (idKamar) {
+      setId(idKamar);
+    }
+  }, []);
+
   return (
     <div>
       <h1>Edit Data Kamar</h1>
