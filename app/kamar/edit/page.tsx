@@ -80,8 +80,13 @@ export default function EditPage() {
   };
 
   return (
-    <div>
-      <h1>Edit Data Kamar</h1>
-    </div>
+    <div className="min-h-screen bg-[#F5F3E9] p-6">
+      <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-8"></div>
+      
+      {/* judul halaman */}
+        <h1 className="text-2xl font-bold text-[#24352F] mb-6">
+          Edit Data Kamar
+        </h1>
+    </div>    
   );
 }
