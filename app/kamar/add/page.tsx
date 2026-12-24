@@ -190,6 +190,16 @@ export default function AddPage() {
                 </div>
             </div>
          </div>
+
+             {/* area tombol */}
+            <div className="my-5 flex sm:flex-row flex-col sm:gap-5 gap-3">
+            {/* tombol simpan */}
+            <button className="btn bg-[#087F5B] hover:bg-[#066B4D] text-white border-none sm:w-40 w-full"onClick={handleSave}>Simpan</button>
+
+            {/* tombol batal */}
+            <Link href="/kamar/view"className="btn btn-outline sm:w-40 w-full border-[#087F5B] text-[#087F5B] hover:bg-[#087F5B] hover:text-white">Batal</Link>
+
+            </div>
         </div>
      </div>
     </>
