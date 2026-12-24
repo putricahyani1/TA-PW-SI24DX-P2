@@ -54,6 +54,31 @@ export default function EditPage() {
     }
   }, [id]);
 
+    // fungsi untuk mengubah data kamar
+  const handleSave = async () => {
+    await axios
+      .put("http://localhost:3000/api/kamar", {
+        id: Number(id),
+        nomor_kamar: nomor_kamar,
+        tipe_kamar: tipe_kamar,
+        harga: Number(harga),
+        stok: Number(stok),
+        fasilitas: fasilitas,
+        status: status,
+      })
+      .then((response) => {
+        setResponse(response.data.message);
+        setSuccess(response.data.success);
+      })
+      .catch((error) => {
+        setResponse(error.response.data.message);
+        setSuccess(error.response.data.success);
+      })
+      .finally(() => {
+        setShowToast(true);
+      });
+  };
+
   return (
     <div>
       <h1>Edit Data Kamar</h1>
