@@ -30,6 +30,12 @@ export default function AddPage() {
         <input type="text" placeholder="Masukkan harga kamar" className="input input-bordered w-full" />
       </div>
 
+        {/* Input stok */}
+      <div>
+        <label>Stok</label>
+        <input type="text" placeholder="Masukkan jumlah kamar" className="input input-bordered w-full" />
+      </div>
+
     </div>
   </div>
 );
