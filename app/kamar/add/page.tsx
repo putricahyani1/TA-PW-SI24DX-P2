@@ -50,7 +50,39 @@ export default function AddPage() {
         if (regex.test(value)) {
             setStok(value);
         }
-    }; 
+    };
+    
+    // buat fungsi untuk simpan data kamar
+    const handleSave = () => {
+    // alert(kode);
+    axios
+        .post("http://localhost:3000/api/kamar", {
+        nomor_kamar: nomor_kamar,
+        tipe_kamar: tipe_kamar,
+        harga: Number(harga),
+        stok: Number(stok),
+        fasilitas: fasilitas,
+        status: status,
+        })
+        .then((response) => {
+        // ambil key "message"
+        setResponse(response.data.message);
+
+        // ambil key "success"
+        setSuccess(response.data.success);
+        })
+        .catch((error) => {
+        // ambil key "message"
+        setResponse(error.response.data.message);
+
+        // ambil key "success"
+        setSuccess(error.response.data.success);
+        })
+        .finally(() => {
+        // tampilkan toast
+        setShowToast(true);
+        });
+    };
 
     return (
         <div className="min-h-screen bg-[#F5F3E9] p-6">
