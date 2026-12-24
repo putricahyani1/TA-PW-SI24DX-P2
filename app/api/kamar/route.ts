@@ -53,8 +53,7 @@ export const POST = async (request: NextRequest) => {
     const { nomor_kamar, tipe_kamar, harga, stok, fasilitas, status } = body;
 
     // Memeriksa apakah nomor kamar, harga, stok, dan status sudah diisi
-    const check =
-      !nomor_kamar || harga === undefined || stok === undefined || !status;
+    const check = !nomor_kamar || harga === undefined || stok === undefined || !status;
 
     // Memeriksa apakah ada data wajib yang belum diisi pengguna
     if (check) {
