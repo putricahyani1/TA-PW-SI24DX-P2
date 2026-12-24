@@ -2,7 +2,7 @@
 // Mengimpor Prisma untuk mengakses database
 import { prisma } from "@/lib/prisma";
 // Mengimpor NextResponse untuk mengirim respons API
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // GET: Menampilkan seluruh data kamar dari database
 export const GET = async () => {
