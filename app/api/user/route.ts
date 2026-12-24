@@ -53,7 +53,6 @@ export const GET = async () => {
   }
 };
 
-// POST: Menambahkan data pengguna baru
 // POST digunakan untuk menambahkan data pengguna baru ke database dan menyimpannya.
 export const POST = async (request: NextRequest) => {
   try {

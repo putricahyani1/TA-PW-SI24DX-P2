@@ -87,7 +87,7 @@ export const POST = async (request: NextRequest) => {
     // Menambahkan data booking baru ke tabel tb_booking
     const booking = await prisma.tb_booking.create({
       data: {
-        id_kamar: Number(id_kamar),
+        id_kamar,
         nama_pemesan,
         noHp,
         nama_kost,
