@@ -17,7 +17,13 @@ export default function AddPage() {
         <label>Nomor Kamar</label>
         <input type="text" placeholder="Masukkan nomor kamar" className="input input-bordered w-full" />
       </div>
-      
+
+            {/* Input tipe kamar */}
+      <div>
+        <label>Tipe Kamar</label>
+        <input type="text" placeholder="Masukkan tipe kamar" className="input input-bordered w-full" />
+      </div>
+
     </div>
   </div>
 );
