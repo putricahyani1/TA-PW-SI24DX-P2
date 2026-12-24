@@ -114,3 +114,97 @@ export const POST = async (request: NextRequest) => {
         );
     }
 };
+
+
+// PUT: Mengubah data kamar yang sudah ada di database
+export const PUT = async (request: NextRequest) => {
+    try {
+        // Mengambil data yang dikirim melalui request body
+        const body = await request.json();
+
+        // Mengambil nilai setiap field dari request body
+        const { id, nomor_kamar, tipe_kamar, harga, stok, fasilitas, status } = body;
+
+        // Memeriksa apakah ID, nomor kamar, harga, stok, dan status sudah diisi
+        const check = !id || !nomor_kamar || harga === undefined || stok === undefined || !status;
+
+        // Memeriksa apakah ada data wajib yang belum diisi pengguna
+        if (check) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "ID, nomor kamar, harga, stok, dan status wajib diisi"
+                },
+                { status: 400 }
+            );
+        }
+
+        // Memeriksa apakah harga dan stok berupa angka
+        if (!Number.isInteger(Number(harga)) || !Number.isInteger(Number(stok))) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Harga dan stok harus berupa angka"
+                },
+                { status: 400 }
+            );
+        }
+
+        // Mencari data kamar berdasarkan ID yang dikirim
+        const cariKamar = await prisma.tb_kamar.findUnique({
+            where: {
+                id: Number(id)
+            }
+        });
+
+        // Memeriksa apakah data kamar ditemukan
+        if (!cariKamar) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Data kamar tidak ditemukan"
+                },
+                { status: 404 }
+            );
+        }
+
+        // Mengubah data kamar berdasarkan ID
+        const kamar = await prisma.tb_kamar.update({
+            where: {
+                id: Number(id)
+            },
+            data: {
+                nomor_kamar,
+                tipe_kamar,
+                harga: Number(harga),
+                stok: Number(stok),
+                fasilitas,
+                status
+            }
+        });
+
+        // Mengirim respons jika data kamar berhasil diubah
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Data kamar berhasil diubah",
+                data: kamar
+            },
+            { status: 200 }
+        );
+
+    } catch (error) {
+        // Menampilkan error PUT kamar pada terminal
+        console.error("Error PUT kamar:", error);
+
+        // Mengirim respons jika gagal mengubah data kamar
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Gagal mengubah data kamar"
+            },
+            { status: 500 }
+        );
+    }
+};
+
