@@ -175,30 +175,48 @@ export default function AddPage() {
               </div>
             </div>
 
-            {/* pilihan status kamar */}
-            <div className="grid grid-rows-2 gap-0">
-              <div>Status Kamar</div>
+          {/* pilihan status kamar */}
+          <div className="grid grid-rows-2 gap-0">
+            <div>Status Kamar</div>
 
-              <div>
-                <select
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                  className="select w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879]">
-                  <option value="Tersedia">Tersedia</option>
-                  <option value="Penuh">Penuh</option>
-                </select>
-              </div>
+            <div>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+                className="select w-full bg-white border-gray-200 focus:outline-none focus:border-[#087F5B] focus:ring-1 focus:ring-[#20A879]">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Penuh">Penuh</option>
+              </select>
             </div>
           </div>
+        </div>
 
-          {/* area tombol */}
-          <div className="my-5 flex sm:flex-row flex-col sm:gap-5 gap-3">
-          {/* tombol simpan */}
-            <button className="btn bg-[#087F5B] hover:bg-[#066B4D] text-white border-none sm:w-40 w-full" onClick={handleSave}>Simpan</button>
-          
-          {/* tombol batal */}
-            <Link href="/kamar/view"className="btn btn-outline sm:w-40 w-full border-[#087F5B] text-[#087F5B] hover:bg-[#087F5B] hover:text-white">Batal</Link>
-          </div>
+        {/* area tombol */}
+        <div className="my-5 flex sm:flex-row flex-col sm:gap-5 gap-3">
+        {/* tombol simpan */}
+          <button className="btn bg-[#087F5B] hover:bg-[#066B4D] text-white border-none sm:w-40 w-full" onClick={handleSave}>Simpan</button>
+        {/* tombol batal */}
+          <Link href="/kamar/view"className="btn btn-outline sm:w-40 w-full border-[#087F5B] text-[#087F5B] hover:bg-[#087F5B] hover:text-white">Batal</Link>
+        </div>
+
+        {/* area toast */}
+        {
+          showToast ? (
+            <div className="toast toast-top toast-end">
+              <div
+                className={`alert ${
+                  success
+                    ? "bg-[#087F5B] text-white border-none"
+                    : "alert-error"
+                }`}
+              >
+                <span>{response}</span>
+              </div>
+            </div>
+          ) : (
+            ""
+          )
+        }
         </div>
       </div>
     </>
