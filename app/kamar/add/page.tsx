@@ -11,13 +11,26 @@ const [harga, setHarga] = useState("");
 const [stok, setStok] = useState("");
 const [fasilitas, setFasilitas] = useState("");
 const [status, setStatus] = useState("Tersedia");
-
 // buat state untuk toast (notifikasi)
 const [showToast, setShowToast] = useState(false);
-
 // buat state untuk hasil response API
 const [response, setResponse] = useState("");
 const [success, setSuccess] = useState(false);
+
+// atur waktu delay toast dengan useEffect
+useEffect(() => {
+  // jika showToast = false
+  if (!showToast) return;
+
+  // jika showToast = true
+  const timer = setTimeout(() => {
+    // hilangkan toast setelah 3 detik
+    setShowToast(false);
+  }, 3000);
+
+  // bersihkan timer
+  return () => clearTimeout(timer);
+}, [showToast]);
 
 export default function AddKamarPage() {
   return (
