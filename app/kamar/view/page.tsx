@@ -50,6 +50,7 @@ return (
               <th>Stok</th>
               <th>Fasilitas</th>
               <th>Status</th>
+              <th>Aksi</th>
             </tr>
           </thead>
 
@@ -63,6 +64,12 @@ return (
                 <td>{kamar.stok}</td>
                 <td>{kamar.fasilitas}</td>
                 <td>{kamar.status}</td>
+                <td>
+                <div className="flex gap-2">
+                  <button className="btn btn-sm bg-[#087F5B] text-white hover:bg-[#066B4D]">Edit</button>
+                  <button className="btn btn-sm btn-error text-white">Hapus</button>
+                </div>
+              </td>
               </tr>
             ))}
           </tbody>
