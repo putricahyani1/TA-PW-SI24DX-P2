@@ -1,5 +1,11 @@
-// halaman untuk mengubah data kamar
+"use client";
 
+import axios from "axios";
+import React from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+// halaman untuk mengubah data kamar
 export default function EditPage() {
   return (
     <div>
