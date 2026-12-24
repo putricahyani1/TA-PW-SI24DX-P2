@@ -125,3 +125,106 @@ export const POST = async (request: NextRequest) => {
   }
 };
 
+
+// PUT: Mengubah data booking berdasarkan ID
+export const PUT = async (request: NextRequest) => {
+  try {
+    // Mengambil data yang dikirim melalui request body
+    const body = await request.json();
+
+    // Mengambil ID dan data booking dari request body
+    const {
+      id,
+      nama_pemesan,
+      noHp,
+      nama_kost,
+      nomor_kamar,
+      tanggal_masuk,
+      lama_sewa,
+      total_harga,
+      status,
+    } = body;
+
+    // Memeriksa apakah ID dan data wajib sudah diisi
+    const check =
+      !id ||
+      !nama_pemesan ||
+      !noHp ||
+      !nama_kost ||
+      !nomor_kamar ||
+      !tanggal_masuk ||
+      !lama_sewa ||
+      !total_harga ||
+      !status;
+
+    // Mengirimkan response jika ada data wajib yang belum diisi
+    if (check) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data booking belum lengkap",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Mencari data booking berdasarkan ID
+    const cariBooking = await prisma.tb_booking.findUnique({
+      where: { id: Number(id) },
+    });
+
+    // Memeriksa apakah data booking ditemukan
+    if (!cariBooking) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data booking tidak ditemukan",
+        },
+        { status: 404 },
+      );
+    }
+
+    // Mengubah data booking berdasarkan ID
+    const booking = await prisma.tb_booking.update({
+      where: { id: Number(id) },
+      data: {
+        nama_pemesan,
+        noHp,
+        nama_kost,
+        nomor_kamar,
+        tanggal_masuk: new Date(tanggal_masuk),
+        lama_sewa: Number(lama_sewa),
+        total_harga: Number(total_harga),
+        status,
+      },
+    });
+
+    // Mengirimkan response jika data booking berhasil diubah
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Data booking berhasil diubah",
+        data: booking,
+        meta: {
+          code: 200,
+          status: "success",
+          timestamp: new Date().toISOString(),
+        },
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    // Menampilkan pesan error pada terminal jika gagal mengubah data booking
+    console.error("Error PUT booking:", error);
+
+    // Mengirimkan response jika gagal mengubah data booking
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Gagal mengubah data booking",
+      },
+      { status: 500 },
+    );
+  }
+};
+
