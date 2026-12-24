@@ -42,6 +42,15 @@ export default function AddPage() {
         <input type="text" placeholder="Masukkan fasilitas kamar" className="input input-bordered w-full" />
       </div>
 
+    {/* Pilihan status */}
+      <div>
+        <label>Status</label>
+        <select className="select select-bordered w-full">
+          <option value="Tersedia">Tersedia</option>
+          <option value="Penuh">Penuh</option>
+        </select>
+      </div>
+
     </div>
   </div>
 );
