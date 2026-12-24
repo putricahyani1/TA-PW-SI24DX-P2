@@ -82,11 +82,46 @@ export default function EditPage() {
   return (
     <div className="min-h-screen bg-[#F5F3E9] p-6">
       <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-8"></div>
-      
+
       {/* judul halaman */}
-        <h1 className="text-2xl font-bold text-[#24352F] mb-6">
-          Edit Data Kamar
-        </h1>
+      <h1 className="text-2xl font-bold text-[#24352F] mb-6">
+        Edit Data Kamar
+      </h1>
+
+      {/* input nomor kamar */}
+      <div className="mb-4">
+        <label className="block mb-2 text-[#24352F]">Nomor Kamar</label>
+        <input
+          type="text"
+          className="input input-bordered w-full"
+          value={nomor_kamar}
+          onChange={(e) => setNomorKamar(e.target.value)}
+        />
+      </div>
+      
+      {/* input tipe kamar */}
+      <div className="mb-4">
+        <label className="block mb-2 text-[#24352F]">Tipe Kamar</label>
+        <input
+          type="text"
+          className="input input-bordered w-full"
+          value={tipe_kamar}
+          onChange={(e) => setTipeKamar(e.target.value)}
+        />
+      </div>
+
+      {/* input harga */}
+      <div className="mb-4">
+        <label className="block mb-2 text-[#24352F]">Harga</label>
+        <input
+          type="text"
+          className="input input-bordered w-full"
+          value={harga}
+          onChange={(e) => setHarga(e.target.value)}
+        />
+      </div>      
+
+
     </div>    
   );
 }
