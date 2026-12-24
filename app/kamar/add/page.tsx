@@ -5,9 +5,20 @@ import React from "react";
 export default function AddPage() {
   return (
   <div className="container mx-auto p-5">
+
     {/* Judul halaman */}
     <h1 className="text-2xl font-bold mb-5">Tambah Data Kamar</h1>
 
+        {/* Form tambah data kamar */}
+    <div className="grid grid-cols-2 gap-4">
+
+      {/* Input nomor kamar */}
+      <div>
+        <label>Nomor Kamar</label>
+        <input type="text" placeholder="Masukkan nomor kamar" className="input input-bordered w-full" />
+      </div>
+      
+    </div>
   </div>
 );
 }
