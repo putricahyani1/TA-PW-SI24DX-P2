@@ -47,6 +47,17 @@ export default function EditPage() {
     }
   }, []);
 
+    // mengatur waktu tampil notifikasi
+  useEffect(() => {
+    if (showToast) {
+      const timer = setTimeout(() => {
+        setShowToast(false);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [showToast]);
+
   // fungsi untuk mengambil data kamar berdasarkan id
   const getKamar = async () => {
     await axios
@@ -173,6 +184,25 @@ export default function EditPage() {
 
       <Link href="/kamar/view" className="btn btn-outline flex-1">Batal</Link>
      </div>
+
+      {/* area toast */}
+      {
+        showToast ? (
+          <div className="toast toast-top toast-end">
+            <div
+              className={`alert ${
+                success
+                  ? "bg-[#087F5B] text-white border-none"
+                  : "alert-error"
+              }`}
+            >
+              <span>{response}</span>
+            </div>
+          </div>
+        ) : (
+          ""
+        )
+      }
      </div>
     </div>    
   );
