@@ -51,10 +51,10 @@ export const POST = async (request: NextRequest) => {
     const body = await request.json();
 
     // Mengambil nilai setiap field dari request body
-    const { nomor_kamar, tipe_kamar, harga, stok, fasilitas, status } = body;
+    const { id_kost, nomor_kamar, tipe_kamar, harga, stok, fasilitas, status } = body;
 
     // Memeriksa apakah nomor kamar, harga, stok, dan status sudah diisi
-    const check = !nomor_kamar || harga === undefined || stok === undefined || !status;
+    const check = !id_kost || !nomor_kamar || harga === undefined || stok === undefined || !status;
 
     // Memeriksa apakah ada data wajib yang belum diisi pengguna
     if (check) {
@@ -64,6 +64,24 @@ export const POST = async (request: NextRequest) => {
           message: "Nomor kamar, harga, stok, dan status wajib diisi",
         },
         { status: 400 },
+      );
+    }
+
+    // Mencari data kost berdasarkan ID kost
+    const cariKost = await prisma.tb_kost.findUnique({
+      where: {
+        id_kost: Number(id_kost),
+      },
+    });
+
+    // Memeriksa apakah data kost ditemukan
+    if (!cariKost) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data kost tidak ditemukan",
+        },
+        { status: 404 },
       );
     }
 
@@ -98,6 +116,7 @@ export const POST = async (request: NextRequest) => {
     const kamar = await prisma.tb_kamar.create({
       data: {
         id_kamar,
+        id_kost: Number(id_kost),
         nomor_kamar,
         tipe_kamar,
         harga: Number(harga),
