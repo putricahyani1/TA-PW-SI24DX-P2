@@ -350,25 +350,49 @@ export const DELETE = async (request: NextRequest) => {
       );
     }
 
-    // Mencari data booking berdasarkan ID
-    const cariBooking = await prisma.tb_booking.findUnique({
-      where: { id: Number(id) },
-    });
+    // Menghapus data booking dan mengatur stok kamar dalam satu transaksi
+    await prisma.$transaction(async (tx) => {
+      // Mencari data booking berdasarkan ID
+      const cariBooking = await tx.tb_booking.findUnique({
+        where: { id: Number(id) },
+      });
 
-    // Memeriksa apakah data booking ditemukan
-    if (!cariBooking) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Data booking tidak ditemukan",
-        },
-        { status: 404 },
-      );
-    }
+      // Memeriksa apakah data booking ditemukan
+      if (!cariBooking) {
+        throw new Error("BOOKING_NOT_FOUND");
+      }
 
-    // Menghapus data booking berdasarkan ID
-    await prisma.tb_booking.delete({
-      where: { id: Number(id) },
+      // Mengembalikan stok jika booking yang dihapus berstatus Diterima
+      if (cariBooking.status === "Diterima") {
+        // Mencari kamar berdasarkan ID kamar milik booking
+        const cariKamar = await tx.tb_kamar.findUnique({
+          where: {
+            id_kamar: cariBooking.id_kamar,
+          },
+        });
+
+        // Memeriksa apakah data kamar ditemukan
+        if (!cariKamar) {
+          throw new Error("KAMAR_NOT_FOUND");
+        }
+
+        // Menambahkan kembali stok kamar sebanyak satu
+        await tx.tb_kamar.update({
+          where: {
+            id_kamar: cariBooking.id_kamar,
+          },
+          data: {
+            stok: {
+              increment: 1,
+            },
+          },
+        });
+      }
+
+      // Menghapus data booking berdasarkan ID
+      await tx.tb_booking.delete({
+        where: { id: Number(id) },
+      });
     });
 
     // Mengirimkan response jika data booking berhasil dihapus
@@ -387,6 +411,29 @@ export const DELETE = async (request: NextRequest) => {
   } catch (error) {
     // Menampilkan pesan error pada terminal jika gagal menghapus data booking
     console.error("Error DELETE booking:", error);
+
+    // Mengirimkan response sesuai jenis kesalahan
+    if (error instanceof Error) {
+      if (error.message === "BOOKING_NOT_FOUND") {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Data booking tidak ditemukan",
+          },
+          { status: 404 },
+        );
+      }
+
+      if (error.message === "KAMAR_NOT_FOUND") {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Data kamar tidak ditemukan",
+          },
+          { status: 404 },
+        );
+      }
+    }
 
     // Mengirimkan response jika gagal menghapus data booking
     return NextResponse.json(
