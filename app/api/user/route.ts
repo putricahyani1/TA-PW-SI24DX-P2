@@ -74,6 +74,17 @@ export const POST = async (request: NextRequest) => {
       );
     }
 
+    // Memeriksa apakah role sesuai dengan pilihan yang tersedia
+  if (!["pencari", "pemilik", "admin"].includes(role)) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Role harus berupa pencari, pemilik, atau admin",
+      },
+      { status: 400 },
+    );
+  }
+
     // Mencari pengguna berdasarkan email yang dikirim
     const checkEmail = await prisma.tb_user.findUnique({
       where: {
@@ -167,6 +178,17 @@ export const PUT = async (request: NextRequest) => {
           success: false,
           message: "ID, nama, email, dan role wajib diisi",
           meta: { code: 400 },
+        },
+        { status: 400 },
+      );
+    }
+
+    // Memeriksa apakah role sesuai dengan pilihan yang tersedia
+    if (!["pencari", "pemilik", "admin"].includes(role)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Role harus berupa pencari, pemilik, atau admin",
         },
         { status: 400 },
       );
