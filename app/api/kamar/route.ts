@@ -387,6 +387,24 @@ export const DELETE = async (request: NextRequest) => {
       );
     }
 
+    // Mencari data booking yang menggunakan kamar tersebut
+    const cariBooking = await prisma.tb_booking.findFirst({
+      where: {
+        id_kamar: id_kamar,
+      },
+    });
+
+    // Memeriksa apakah kamar masih digunakan dalam data booking
+    if (cariBooking) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data kamar tidak dapat dihapus karena masih memiliki data booking",
+        },
+        { status: 409 },
+      );
+    }
+
     // Menghapus data kamar berdasarkan ID kamar
     const kamar = await prisma.tb_kamar.delete({
       where: {
