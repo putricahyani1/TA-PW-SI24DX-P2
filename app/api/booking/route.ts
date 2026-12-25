@@ -43,19 +43,18 @@ export const GET = async () => {
 };
 
 
-// POST: Menambahkan data booking baru
+
+ // POST: Menambahkan data booking baru
 export const POST = async (request: NextRequest) => {
   try {
     // Mengambil data yang dikirim melalui request body
     const body = await request.json();
 
-    // Mengambil masing-masing data booking dari request body
+    // Mengambil data booking dari request body
     const {
       id_kamar,
       nama_pemesan,
       noHp,
-      nama_kost,
-      nomor_kamar,
       tanggal_masuk,
       lama_sewa,
       total_harga,
@@ -66,13 +65,11 @@ export const POST = async (request: NextRequest) => {
       !id_kamar ||
       !nama_pemesan ||
       !noHp ||
-      !nama_kost ||
-      !nomor_kamar ||
       !tanggal_masuk ||
-      !lama_sewa ||
-      !total_harga;
+      lama_sewa === undefined ||
+      total_harga === undefined;
 
-    // Mengirimkan response jika ada data wajib yang belum diisi
+    // Mengirim respons jika ada data wajib yang belum diisi
     if (check) {
       return NextResponse.json(
         {
@@ -83,22 +80,100 @@ export const POST = async (request: NextRequest) => {
       );
     }
 
+    // Memeriksa apakah lama sewa dan total harga berupa angka positif
+    if (
+      !Number.isInteger(Number(lama_sewa)) ||
+      Number(lama_sewa) <= 0 ||
+      !Number.isInteger(Number(total_harga)) ||
+      Number(total_harga) <= 0
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Lama sewa dan total harga harus berupa angka positif",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Memeriksa apakah tanggal masuk valid
+    const tanggalMasuk = new Date(tanggal_masuk);
+
+    if (isNaN(tanggalMasuk.getTime())) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Tanggal masuk tidak valid",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Mencari data kamar berdasarkan ID kamar
+    const cariKamar = await prisma.tb_kamar.findUnique({
+      where: {
+        id_kamar,
+      },
+    });
+
+    // Memeriksa apakah data kamar ditemukan
+    if (!cariKamar) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data kamar tidak ditemukan",
+        },
+        { status: 404 },
+      );
+    }
+
+    // Memeriksa apakah kamar sudah terhubung dengan data kost
+    if (cariKamar.id_kost === null) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Kamar belum terhubung dengan data kost",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Mencari data kost berdasarkan ID kost milik kamar
+    const cariKost = await prisma.tb_kost.findUnique({
+      where: {
+        id_kost: cariKamar.id_kost,
+      },
+    });
+
+    // Memeriksa apakah data kost ditemukan
+    if (!cariKost) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data kost tidak ditemukan",
+        },
+        { status: 404 },
+      );
+    }
+
     // Menambahkan data booking baru ke tabel tb_booking
     const booking = await prisma.tb_booking.create({
       data: {
         id_kamar,
         nama_pemesan,
         noHp,
-        nama_kost,
-        nomor_kamar,
-        tanggal_masuk: new Date(tanggal_masuk),
+        // Mengambil nama kost langsung dari database
+        nama_kost: cariKost.nama_kost,
+        // Mengambil nomor kamar langsung dari database
+        nomor_kamar: cariKamar.nomor_kamar,
+        tanggal_masuk: tanggalMasuk,
         lama_sewa: Number(lama_sewa),
         total_harga: Number(total_harga),
         status: "Menunggu",
       },
     });
 
-    // Mengirimkan response jika data booking berhasil ditambahkan
+    // Mengirim respons jika data booking berhasil ditambahkan
     return NextResponse.json(
       {
         success: true,
@@ -113,10 +188,10 @@ export const POST = async (request: NextRequest) => {
       { status: 201 },
     );
   } catch (error) {
-    // Menampilkan pesan error pada terminal jika gagal menambahkan data booking
+    // Menampilkan pesan error pada terminal jika gagal mengambil atau menambahkan data booking
     console.error("Error POST booking:", error);
 
-    // Mengirimkan response jika gagal menambahkan data booking
+    // Mengirim respons jika gagal menambahkan data booking
     return NextResponse.json(
       {
         success: false,
@@ -126,7 +201,6 @@ export const POST = async (request: NextRequest) => {
     );
   }
 };
-
 
  // PUT: Mengubah data booking berdasarkan ID
 export const PUT = async (request: NextRequest) => {
