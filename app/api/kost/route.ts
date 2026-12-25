@@ -209,7 +209,7 @@ export const DELETE = async (request: NextRequest) => {
     // Mencari data kost berdasarkan ID yang dikirim
     const cariKost = await prisma.tb_kost.findUnique({
       where: {
-        id: Number(id),
+        id_kost: Number(id),
       },
     });
 
@@ -224,10 +224,28 @@ export const DELETE = async (request: NextRequest) => {
       );
     }
 
+    // Mencari data kamar yang masih terhubung dengan kost tersebut
+    const cariKamar = await prisma.tb_kamar.findFirst({
+      where: {
+        id_kost: Number(id),
+      },
+    });
+
+    // Memeriksa apakah kost masih memiliki data kamar
+    if (cariKamar) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data kost tidak dapat dihapus karena masih memiliki data kamar",
+        },
+        { status: 409 },
+      );
+    }
+
     // Menghapus data kost berdasarkan ID
     const kost = await prisma.tb_kost.delete({
       where: {
-        id: Number(id),
+        id_kost: Number(id),
       },
     });
 
