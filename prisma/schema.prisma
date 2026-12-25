@@ -26,7 +26,7 @@ model tb_user {
 // buat model/tabel kost
 // menyimpan informasi tempat kost yang didaftarkan oleh pemilik
 model tb_kost {
-  id        Int      @id @default(autoincrement()) // ID kost
+  id_kost        Int      @id @default(autoincrement()) // ID kost
   nama_kost String   @db.VarChar(100) // Nama tempat kost
   alamat    String   @db.VarChar(255) // Alamat lengkap kost
   deskripsi String?  @db.VarChar(500) // Deskripsi kost, boleh kosong
@@ -38,6 +38,7 @@ model tb_kost {
 // buat model/tabel kamar
 model tb_kamar {
   id_kamar    String  @id @db.VarChar(20) // ID kamar, contoh K001
+  id_kost     Int? // ID kost tempat kamar berada
   nomor_kamar String  @db.VarChar(20) // Nomor atau nama kamar
   tipe_kamar  String? @db.VarChar(50) // Tipe kamar, boleh kosong
   harga       Int // Harga sewa kamar
