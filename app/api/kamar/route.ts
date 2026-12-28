@@ -1,7 +1,7 @@
 
 // Mengimpor Prisma untuk mengakses database
 import { prisma } from "@/lib/prisma";
-// Mengimpor NextResponse untuk mengirim respons API
+// Mengimpor NextRequest dan NextResponse untuk mengelola request dan response API
 import { NextRequest, NextResponse } from "next/server";
 
 // GET: Menampilkan seluruh data kamar dari database
@@ -10,16 +10,30 @@ export const GET = async () => {
     // Mengambil seluruh data kamar dari tabel tb_kamar
     const kamar = await prisma.tb_kamar.findMany();
 
-    // Mengirim respons jika data kamar berhasil diambil
+    // Mengirim respons jika data kamar belum tersedia
+    if (kamar.length === 0) {
+      return NextResponse.json(
+        {
+          success: true,
+          message: "Data kamar belum tersedia",
+          data: [],
+          meta: {
+            total: 0,
+            code: 200,
+            status: "success",
+            timestamp: new Date().toISOString(),
+          },
+        },
+        { status: 200 },
+      );
+    }
+
+    // Mengirim respons jika data kamar berhasil ditampilkan
     return NextResponse.json(
       {
         success: true,
-        message:
-          kamar.length === 0
-            ? "Data kamar belum tersedia"
-            : "Data kamar berhasil ditampilkan",
+        message: "Data kamar berhasil ditampilkan",
         data: kamar,
-        // Menyimpan informasi tambahan tentang respons API
         meta: {
           total: kamar.length,
           code: 200,
@@ -30,24 +44,22 @@ export const GET = async () => {
       { status: 200 },
     );
   } catch (error) {
-    // Menampilkan error GET kamar pada terminal
-    console.error("Error GET kamar:", error);
-
-    // Mengirim respons jika gagal mengambil data kamar
+    // Mengirim respons jika terjadi kesalahan pada server
     return NextResponse.json(
       {
         success: false,
-        message: "Gagal mengambil data kamar",
+        message: "Gagal menampilkan data kamar",
+        error: error instanceof Error ? error.message : "Terjadi kesalahan",
       },
       { status: 500 },
     );
   }
 };
 
-// POST: Menambahkan data kamar ke database
+// POST: Menambahkan data kamar baru ke database
 export const POST = async (request: NextRequest) => {
   try {
-    // Mengambil data yang dikirim melalui request body
+    // Mengambil data dari request body
     const body = await request.json();
 
     // Mengambil nilai setiap field dari request body
@@ -56,6 +68,7 @@ export const POST = async (request: NextRequest) => {
       nomor_kamar,
       tipe_kamar,
       harga,
+      satuan_harga,
       stok,
       fasilitas,
       status,
@@ -68,6 +81,9 @@ export const POST = async (request: NextRequest) => {
       id_kost === "" ||
       !nomor_kamar ||
       harga === undefined ||
+      satuan_harga === undefined ||
+      satuan_harga === null ||
+      satuan_harga === "" ||
       stok === undefined ||
       !status;
 
@@ -77,59 +93,76 @@ export const POST = async (request: NextRequest) => {
         {
           success: false,
           message:
-            "ID kost, nomor kamar, harga, stok, dan status wajib diisi",
+            "ID kost, nomor kamar, harga, satuan harga, stok, dan status wajib diisi",
         },
         { status: 400 },
       );
     }
 
-    // Memeriksa apakah ID kost berupa angka bulat positif
+    // Memeriksa apakah satuan harga sesuai pilihan yang tersedia
+    if (!["Bulanan", "Tahunan"].includes(satuan_harga)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Satuan harga harus Bulanan atau Tahunan",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Memeriksa apakah ID kost berupa angka positif
     if (!Number.isInteger(Number(id_kost)) || Number(id_kost) <= 0) {
       return NextResponse.json(
         {
           success: false,
-          message: "ID kost harus berupa angka yang valid",
+          message: "ID kost harus berupa angka positif",
         },
         { status: 400 },
       );
     }
 
-    // Memeriksa apakah harga dan stok berupa angka positif atau nol
-    if (
-      !Number.isInteger(Number(harga)) ||
-      Number(harga) < 0 ||
-      !Number.isInteger(Number(stok)) ||
-      Number(stok) < 0
-    ) {
+    // Memeriksa apakah harga berupa angka dan tidak negatif
+    if (isNaN(Number(harga)) || Number(harga) < 0) {
       return NextResponse.json(
         {
           success: false,
-          message: "Harga dan stok harus berupa angka positif atau nol",
+          message: "Harga harus berupa angka dan tidak boleh negatif",
         },
         { status: 400 },
       );
     }
 
-    // Memeriksa apakah status kamar sesuai pilihan yang tersedia
+    // Memeriksa apakah stok berupa angka dan tidak negatif
+    if (!Number.isInteger(Number(stok)) || Number(stok) < 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Stok harus berupa angka bulat dan tidak boleh negatif",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Memeriksa apakah status sesuai pilihan yang tersedia
     if (!["Tersedia", "Tidak Tersedia"].includes(status)) {
       return NextResponse.json(
         {
           success: false,
-          message: "Status kamar tidak valid",
+          message: "Status harus Tersedia atau Tidak Tersedia",
         },
         { status: 400 },
       );
     }
 
-    // Mencari data kost berdasarkan ID kost
-    const cariKost = await prisma.tb_kost.findUnique({
+    // Memeriksa apakah data kost tersedia di database
+    const kost = await prisma.tb_kost.findUnique({
       where: {
         id_kost: Number(id_kost),
       },
     });
 
-    // Memeriksa apakah data kost ditemukan
-    if (!cariKost) {
+    // Mengirim respons jika data kost tidak ditemukan
+    if (!kost) {
       return NextResponse.json(
         {
           success: false,
@@ -139,24 +172,21 @@ export const POST = async (request: NextRequest) => {
       );
     }
 
-    // Mengambil seluruh ID kamar yang sudah tersimpan
-    const dataKamar = await prisma.tb_kamar.findMany({
-      select: {
-        id_kamar: true,
+    // Mengambil data kamar terakhir untuk membuat ID kamar berikutnya
+    const kamarTerakhir = await prisma.tb_kamar.findFirst({
+      orderBy: {
+        id_kamar: "desc",
       },
     });
 
-    // Mencari nomor ID kamar terbesar yang sudah digunakan
-    const nomorTerakhir = dataKamar.reduce((terbesar, kamar) => {
-      const nomor = Number(kamar.id_kamar.substring(1));
-      return nomor > terbesar ? nomor : terbesar;
-    }, 0);
+    // Membuat ID kamar secara otomatis
+    const nomorId = kamarTerakhir
+      ? Number(kamarTerakhir.id_kamar.replace("K", "")) + 1
+      : 1;
 
-    // Membuat ID kamar baru dengan format K001, K002, dan seterusnya
-    const id_kamar =
-      "K" + String(nomorTerakhir + 1).padStart(3, "0");
+    const id_kamar = `K${String(nomorId).padStart(3, "0")}`;
 
-    // Menambahkan data kamar baru ke tabel tb_kamar
+    // Menambahkan data kamar ke database
     const kamar = await prisma.tb_kamar.create({
       data: {
         id_kamar,
@@ -164,6 +194,7 @@ export const POST = async (request: NextRequest) => {
         nomor_kamar,
         tipe_kamar,
         harga: Number(harga),
+        satuan_harga,
         stok: Number(stok),
         fasilitas,
         status,
@@ -176,18 +207,22 @@ export const POST = async (request: NextRequest) => {
         success: true,
         message: "Data kamar berhasil ditambahkan",
         data: kamar,
+        meta: {
+          total: 1,
+          code: 201,
+          status: "success",
+          timestamp: new Date().toISOString(),
+        },
       },
       { status: 201 },
     );
   } catch (error) {
-    // Menampilkan error POST kamar pada terminal
-    console.error("Error POST kamar:", error);
-
-    // Mengirim respons jika gagal menambahkan data kamar
+    // Mengirim respons jika terjadi kesalahan pada server
     return NextResponse.json(
       {
         success: false,
         message: "Gagal menambahkan data kamar",
+        error: error instanceof Error ? error.message : "Terjadi kesalahan",
       },
       { status: 500 },
     );
@@ -197,16 +232,17 @@ export const POST = async (request: NextRequest) => {
 // PUT: Mengubah data kamar berdasarkan ID kamar
 export const PUT = async (request: NextRequest) => {
   try {
-    // Mengambil data yang dikirim melalui request body
+    // Mengambil data dari request body
     const body = await request.json();
 
-    // Mengambil ID dan data kamar dari request body
+    // Mengambil nilai setiap field dari request body
     const {
       id_kamar,
       id_kost,
       nomor_kamar,
       tipe_kamar,
       harga,
+      satuan_harga,
       stok,
       fasilitas,
       status,
@@ -220,6 +256,9 @@ export const PUT = async (request: NextRequest) => {
       id_kost === "" ||
       !nomor_kamar ||
       harga === undefined ||
+      satuan_harga === undefined ||
+      satuan_harga === null ||
+      satuan_harga === "" ||
       stok === undefined ||
       !status;
 
@@ -229,59 +268,76 @@ export const PUT = async (request: NextRequest) => {
         {
           success: false,
           message:
-            "ID kamar, ID kost, nomor kamar, harga, stok, dan status wajib diisi",
+            "ID kamar, ID kost, nomor kamar, harga, satuan harga, stok, dan status wajib diisi",
         },
         { status: 400 },
       );
     }
 
-    // Memeriksa apakah ID kost berupa angka bulat positif
+    // Memeriksa apakah satuan harga sesuai pilihan yang tersedia
+    if (!["Bulanan", "Tahunan"].includes(satuan_harga)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Satuan harga harus Bulanan atau Tahunan",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Memeriksa apakah ID kost berupa angka positif
     if (!Number.isInteger(Number(id_kost)) || Number(id_kost) <= 0) {
       return NextResponse.json(
         {
           success: false,
-          message: "ID kost harus berupa angka yang valid",
+          message: "ID kost harus berupa angka positif",
         },
         { status: 400 },
       );
     }
 
-    // Memeriksa apakah harga dan stok berupa angka positif atau nol
-    if (
-      !Number.isInteger(Number(harga)) ||
-      Number(harga) < 0 ||
-      !Number.isInteger(Number(stok)) ||
-      Number(stok) < 0
-    ) {
+    // Memeriksa apakah harga berupa angka dan tidak negatif
+    if (isNaN(Number(harga)) || Number(harga) < 0) {
       return NextResponse.json(
         {
           success: false,
-          message: "Harga dan stok harus berupa angka positif atau nol",
+          message: "Harga harus berupa angka dan tidak boleh negatif",
         },
         { status: 400 },
       );
     }
 
-    // Memeriksa apakah status kamar sesuai pilihan yang tersedia
+    // Memeriksa apakah stok berupa angka dan tidak negatif
+    if (!Number.isInteger(Number(stok)) || Number(stok) < 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Stok harus berupa angka bulat dan tidak boleh negatif",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Memeriksa apakah status sesuai pilihan yang tersedia
     if (!["Tersedia", "Tidak Tersedia"].includes(status)) {
       return NextResponse.json(
         {
           success: false,
-          message: "Status kamar tidak valid",
+          message: "Status harus Tersedia atau Tidak Tersedia",
         },
         { status: 400 },
       );
     }
 
-    // Mencari data kost berdasarkan ID kost
-    const cariKost = await prisma.tb_kost.findUnique({
+    // Memeriksa apakah data kost tersedia di database
+    const kost = await prisma.tb_kost.findUnique({
       where: {
         id_kost: Number(id_kost),
       },
     });
 
-    // Memeriksa apakah data kost ditemukan
-    if (!cariKost) {
+    // Mengirim respons jika data kost tidak ditemukan
+    if (!kost) {
       return NextResponse.json(
         {
           success: false,
@@ -291,15 +347,15 @@ export const PUT = async (request: NextRequest) => {
       );
     }
 
-    // Mencari data kamar berdasarkan ID kamar
-    const cariKamar = await prisma.tb_kamar.findUnique({
+    // Memeriksa apakah data kamar tersedia di database
+    const kamarLama = await prisma.tb_kamar.findUnique({
       where: {
         id_kamar,
       },
     });
 
-    // Memeriksa apakah data kamar ditemukan
-    if (!cariKamar) {
+    // Mengirim respons jika data kamar tidak ditemukan
+    if (!kamarLama) {
       return NextResponse.json(
         {
           success: false,
@@ -309,7 +365,7 @@ export const PUT = async (request: NextRequest) => {
       );
     }
 
-    // Mengubah data kamar berdasarkan ID kamar
+    // Mengubah data kamar di database
     const kamar = await prisma.tb_kamar.update({
       where: {
         id_kamar,
@@ -319,6 +375,7 @@ export const PUT = async (request: NextRequest) => {
         nomor_kamar,
         tipe_kamar,
         harga: Number(harga),
+        satuan_harga,
         stok: Number(stok),
         fasilitas,
         status,
@@ -331,32 +388,34 @@ export const PUT = async (request: NextRequest) => {
         success: true,
         message: "Data kamar berhasil diubah",
         data: kamar,
+        meta: {
+          total: 1,
+          code: 200,
+          status: "success",
+          timestamp: new Date().toISOString(),
+        },
       },
       { status: 200 },
     );
   } catch (error) {
-    // Menampilkan error PUT kamar pada terminal
-    console.error("Error PUT kamar:", error);
-
-    // Mengirim respons jika gagal mengubah data kamar
+    // Mengirim respons jika terjadi kesalahan pada server
     return NextResponse.json(
       {
         success: false,
         message: "Gagal mengubah data kamar",
+        error: error instanceof Error ? error.message : "Terjadi kesalahan",
       },
       { status: 500 },
     );
   }
 };
 
-// DELETE: Menghapus data kamar dari database
+// DELETE: Menghapus data kamar berdasarkan ID kamar
 export const DELETE = async (request: NextRequest) => {
   try {
-    // Mengambil data yang dikirim melalui request body
-    const body = await request.json();
-
-    // Mengambil ID kamar dari request body
-    const { id_kamar } = body;
+    // Mengambil ID kamar dari query parameter
+    const { searchParams } = new URL(request.url);
+    const id_kamar = searchParams.get("id_kamar");
 
     // Memeriksa apakah ID kamar sudah diisi
     if (!id_kamar) {
@@ -369,15 +428,15 @@ export const DELETE = async (request: NextRequest) => {
       );
     }
 
-    // Mencari data kamar berdasarkan ID kamar
-    const cariKamar = await prisma.tb_kamar.findUnique({
+    // Memeriksa apakah data kamar tersedia di database
+    const kamar = await prisma.tb_kamar.findUnique({
       where: {
         id_kamar,
       },
     });
 
-    // Memeriksa apakah data kamar ditemukan
-    if (!cariKamar) {
+    // Mengirim respons jika data kamar tidak ditemukan
+    if (!kamar) {
       return NextResponse.json(
         {
           success: false,
@@ -387,26 +446,27 @@ export const DELETE = async (request: NextRequest) => {
       );
     }
 
-    // Mencari data booking yang menggunakan kamar tersebut
-    const cariBooking = await prisma.tb_booking.findFirst({
+    // Memeriksa apakah kamar masih memiliki data booking
+    const booking = await prisma.tb_booking.findFirst({
       where: {
-        id_kamar: id_kamar,
+        id_kamar,
       },
     });
 
-    // Memeriksa apakah kamar masih digunakan dalam data booking
-    if (cariBooking) {
+    // Mengirim respons jika kamar masih memiliki data booking
+    if (booking) {
       return NextResponse.json(
         {
           success: false,
-          message: "Data kamar tidak dapat dihapus karena masih memiliki data booking",
+          message:
+            "Data kamar tidak dapat dihapus karena masih memiliki data booking",
         },
-        { status: 409 },
+        { status: 400 },
       );
     }
 
-    // Menghapus data kamar berdasarkan ID kamar
-    const kamar = await prisma.tb_kamar.delete({
+    // Menghapus data kamar dari database
+    await prisma.tb_kamar.delete({
       where: {
         id_kamar,
       },
@@ -418,18 +478,22 @@ export const DELETE = async (request: NextRequest) => {
         success: true,
         message: "Data kamar berhasil dihapus",
         data: kamar,
+        meta: {
+          total: 1,
+          code: 200,
+          status: "success",
+          timestamp: new Date().toISOString(),
+        },
       },
       { status: 200 },
     );
   } catch (error) {
-    // Menampilkan error DELETE kamar pada terminal
-    console.error("Error DELETE kamar:", error);
-
-    // Mengirim respons jika gagal menghapus data kamar
+    // Mengirim respons jika terjadi kesalahan pada server
     return NextResponse.json(
       {
         success: false,
         message: "Gagal menghapus data kamar",
+        error: error instanceof Error ? error.message : "Terjadi kesalahan",
       },
       { status: 500 },
     );
