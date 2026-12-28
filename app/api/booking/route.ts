@@ -202,149 +202,138 @@ export const POST = async (request: NextRequest) => {
   }
 };
 
- // PUT: Mengubah data booking berdasarkan ID
+// PUT: Mengubah data booking dan mengatur stok kamar berdasarkan status booking
 export const PUT = async (request: NextRequest) => {
   try {
-    // Mengambil data yang dikirim melalui request body
+    // Mengambil data booking yang dikirim melalui request
     const body = await request.json();
-
-    // Mengambil ID dan data booking dari request body
     const {
       id,
       nama_pemesan,
       noHp,
-      nama_kost,
-      nomor_kamar,
       tanggal_masuk,
       lama_sewa,
       total_harga,
       status,
     } = body;
 
-    // Memeriksa apakah seluruh data wajib sudah diisi
-    const check =
+    // Memastikan seluruh data wajib sudah diisi
+    if (
       !id ||
       !nama_pemesan ||
       !noHp ||
-      !nama_kost ||
-      !nomor_kamar ||
       !tanggal_masuk ||
-      lama_sewa === undefined ||
-      total_harga === undefined ||
-      !status;
-
-    // Mengirimkan response jika ada data wajib yang belum diisi
-    if (check) {
+      !lama_sewa ||
+      !total_harga ||
+      !status
+    ) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Data booking belum lengkap",
-        },
-        { status: 400 },
+        { success: false, message: "Semua data booking wajib diisi" },
+        { status: 400 }
       );
     }
 
-    // Memeriksa apakah lama sewa dan total harga berupa angka positif
+    // Memastikan ID, lama sewa, dan total harga berupa angka yang valid
     if (
+      !Number.isInteger(Number(id)) ||
+      Number(id) <= 0 ||
       !Number.isInteger(Number(lama_sewa)) ||
       Number(lama_sewa) <= 0 ||
       !Number.isInteger(Number(total_harga)) ||
       Number(total_harga) <= 0
     ) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Lama sewa dan total harga harus berupa angka positif",
-        },
-        { status: 400 },
+        { success: false, message: "ID, lama sewa, dan total harga harus berupa angka positif" },
+        { status: 400 }
       );
     }
 
-    // Memeriksa apakah status booking sesuai dengan pilihan yang tersedia
-    if (!["Menunggu", "Diterima", "Ditolak", "Dibatalkan"].includes(status)) {
+    // Memastikan tanggal masuk merupakan tanggal yang valid
+    const tanggal = new Date(tanggal_masuk);
+
+    if (isNaN(tanggal.getTime())) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Status booking tidak valid",
-        },
-        { status: 400 },
+        { success: false, message: "Tanggal masuk tidak valid" },
+        { status: 400 }
       );
     }
 
-    // Mengubah data booking dan stok kamar dalam satu transaksi
+    // Memastikan status booking sesuai pilihan yang tersedia
+    const statusValid = ["Menunggu", "Diterima", "Ditolak", "Dibatalkan"];
+
+    if (!statusValid.includes(status)) {
+      return NextResponse.json(
+        { success: false, message: "Status booking tidak valid" },
+        { status: 400 }
+      );
+    }
+
+    // Menjalankan perubahan booking dan stok dalam satu transaksi
     const booking = await prisma.$transaction(async (tx) => {
       // Mencari data booking berdasarkan ID
       const cariBooking = await tx.tb_booking.findUnique({
         where: { id: Number(id) },
       });
 
-      // Memeriksa apakah data booking ditemukan
       if (!cariBooking) {
         throw new Error("BOOKING_NOT_FOUND");
       }
 
-      // Mencari kamar berdasarkan ID kamar milik booking
+      // Mencari data kamar berdasarkan ID kamar pada booking
       const cariKamar = await tx.tb_kamar.findUnique({
-        where: {
-          id_kamar: cariBooking.id_kamar,
-        },
+        where: { id_kamar: cariBooking.id_kamar },
       });
 
-      // Memeriksa apakah data kamar ditemukan
       if (!cariKamar) {
         throw new Error("KAMAR_NOT_FOUND");
       }
 
-      // Mengurangi stok jika booking berubah dari Menunggu menjadi Diterima
-      if (
-        cariBooking.status !== "Diterima" &&
-        status === "Diterima"
-      ) {
-        // Memeriksa apakah stok kamar masih tersedia
+      // Memastikan kamar sudah terhubung dengan data kost
+      if (cariKamar.id_kost === null) {
+        throw new Error("KOST_NOT_FOUND");
+      }
+
+      // Mengambil nama kost berdasarkan ID kost dari data kamar
+      const cariKost = await tx.tb_kost.findUnique({
+        where: { id_kost: cariKamar.id_kost },
+      });
+
+      if (!cariKost) {
+        throw new Error("KOST_NOT_FOUND");
+      }
+
+      // Mengurangi stok ketika status booking berubah menjadi Diterima
+      if (cariBooking.status !== "Diterima" && status === "Diterima") {
         if (cariKamar.stok <= 0) {
           throw new Error("STOK_HABIS");
         }
 
-        // Mengurangi stok kamar sebanyak satu
         await tx.tb_kamar.update({
-          where: {
-            id_kamar: cariBooking.id_kamar,
-          },
-          data: {
-            stok: {
-              decrement: 1,
-            },
-          },
+          where: { id_kamar: cariKamar.id_kamar },
+          data: { stok: { decrement: 1 } },
         });
       }
 
-      // Mengembalikan stok jika booking Diterima kemudian Dibatalkan
+      // Menambah stok ketika booking yang Diterima berubah menjadi Dibatalkan
       if (
         cariBooking.status === "Diterima" &&
         status === "Dibatalkan"
       ) {
-        // Menambahkan kembali stok kamar sebanyak satu
         await tx.tb_kamar.update({
-          where: {
-            id_kamar: cariBooking.id_kamar,
-          },
-          data: {
-            stok: {
-              increment: 1,
-            },
-          },
+          where: { id_kamar: cariKamar.id_kamar },
+          data: { stok: { increment: 1 } },
         });
       }
 
-      // Mengubah data booking berdasarkan ID
+      // Mengubah data booking menggunakan nama kost dan nomor kamar dari database
       return await tx.tb_booking.update({
         where: { id: Number(id) },
         data: {
           nama_pemesan,
           noHp,
-          nama_kost,
-          nomor_kamar,
-          tanggal_masuk: new Date(tanggal_masuk),
+          nama_kost: cariKost.nama_kost,
+          nomor_kamar: cariKamar.nomor_kamar,
+          tanggal_masuk: tanggal,
           lama_sewa: Number(lama_sewa),
           total_harga: Number(total_harga),
           status,
@@ -352,59 +341,52 @@ export const PUT = async (request: NextRequest) => {
       });
     });
 
-    // Mengirimkan response jika data booking berhasil diubah
+    // Mengirim respons jika data booking berhasil diubah
     return NextResponse.json(
       {
         success: true,
         message: "Data booking berhasil diubah",
         data: booking,
-        meta: {
-          code: 200,
-          status: "success",
-          timestamp: new Date().toISOString(),
-        },
       },
-      { status: 200 },
+      { status: 200 }
     );
-  } catch (error) {
-    // Menampilkan pesan error pada terminal jika gagal mengubah data booking
-    console.error("Error PUT booking:", error);
-
-    // Mengirimkan response sesuai jenis kesalahan
-    if (error instanceof Error) {
-      if (error.message === "BOOKING_NOT_FOUND") {
-        return NextResponse.json(
-          { success: false, message: "Data booking tidak ditemukan" },
-          { status: 404 },
-        );
-      }
-
-      if (error.message === "KAMAR_NOT_FOUND") {
-        return NextResponse.json(
-          { success: false, message: "Data kamar tidak ditemukan" },
-          { status: 404 },
-        );
-      }
-
-      if (error.message === "STOK_HABIS") {
-        return NextResponse.json(
-          { success: false, message: "Stok kamar sudah habis" },
-          { status: 400 },
-        );
-      }
+  } catch (error: any) {
+    // Menangani kesalahan berdasarkan kondisi yang terjadi
+    if (error.message === "BOOKING_NOT_FOUND") {
+      return NextResponse.json(
+        { success: false, message: "Data booking tidak ditemukan" },
+        { status: 404 }
+      );
     }
 
-    // Mengirimkan response jika gagal mengubah data booking
+    if (error.message === "KAMAR_NOT_FOUND") {
+      return NextResponse.json(
+        { success: false, message: "Data kamar tidak ditemukan" },
+        { status: 404 }
+      );
+    }
+
+    if (error.message === "KOST_NOT_FOUND") {
+      return NextResponse.json(
+        { success: false, message: "Data kost tidak ditemukan atau belum terhubung" },
+        { status: 404 }
+      );
+    }
+
+    if (error.message === "STOK_HABIS") {
+      return NextResponse.json(
+        { success: false, message: "Stok kamar sudah habis" },
+        { status: 400 }
+      );
+    }
+
+    // Menangani kesalahan lainnya
     return NextResponse.json(
-      {
-        success: false,
-        message: "Gagal mengubah data booking",
-      },
-      { status: 500 },
+      { success: false, message: "Terjadi kesalahan saat mengubah data booking" },
+      { status: 500 }
     );
   }
 };
-
 
 // DELETE: Menghapus data booking berdasarkan ID
 export const DELETE = async (request: NextRequest) => {

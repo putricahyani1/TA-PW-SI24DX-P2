@@ -42,6 +42,7 @@ model tb_kamar {
   nomor_kamar String  @db.VarChar(20) // Nomor atau nama kamar
   tipe_kamar  String? @db.VarChar(50) // Tipe kamar, boleh kosong
   harga       Int // Harga sewa kamar
+  satuan_harga String  @default("Bulanan") @db.VarChar(20) // Satuan harga Bulanan atau Tahunan
   stok        Int // Jumlah kamar yang tersedia
   fasilitas   String? @db.VarChar(255) // Fasilitas kamar
   status      String  @db.VarChar(20) // Status kamar tersedia atau penuh
