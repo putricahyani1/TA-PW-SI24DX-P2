@@ -5,7 +5,7 @@ import Image from "next/image";
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
-  id: number;
+  id_kost: number;
   nama_kost: string;
   alamat: string;
   deskripsi: string | null;
@@ -220,7 +220,7 @@ export default function BerandaPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {kostPilihan.map((item) => (
               <div
-                key={item.id}
+               key={item.id_kost}
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
                 {/* huruf depan nama kost sebagai pengganti foto */}
@@ -245,7 +245,7 @@ export default function BerandaPage() {
                   </div>
                   <p className="mt-3 text-sm text-slate-500">📞 {item.noHp}</p>
                   <Link
-                    href={`/kost/edit?id=${item.id}`}
+                     href={`/kost/edit?id=${item.id_kost}`}
                     className="mt-4 block rounded-lg bg-[#0a1230] py-2 text-center text-sm font-semibold text-white hover:bg-[#121d45]"
                   >
                     Lihat Detail
