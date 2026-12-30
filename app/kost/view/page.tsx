@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
-  id: number;
+  id_kost: number;
   nama_kost: string;
   alamat: string;
   deskripsi: string | null;
@@ -101,7 +101,7 @@ export default function ViewKostPage() {
                 <tr><td colSpan={6} className="text-center">Data kost tidak ditemukan</td></tr>
               )}
               {dataTampil.map((item, index) => (
-              <tr key={item.id} className="hover:bg-[#F0F7F3] transition-all duration-200">                  <td>{index + 1}</td>
+              <tr key={item.id_kost} className="hover:bg-[#F0F7F3] transition-all duration-200">                  <td>{index + 1}</td>
                   <td>{item.nama_kost}</td>
                   <td>{item.alamat}</td>
                   <td>{item.fasilitas}</td>
