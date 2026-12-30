@@ -42,6 +42,10 @@ export default function BerandaPage() {
 
     // state untuk buka tutup menu di layar kecil
   const [menuBuka, setMenuBuka] = useState(false);
+    // state untuk buka tutup menu di layar kecil
+  const [menuBuka, setMenuBuka] = useState(false);
+  // state untuk kata kunci pencarian
+  const [cari, setCari] = useState("");
 
   // ambil data kost waktu halaman dibuka
   useEffect(() => {
@@ -96,7 +100,7 @@ export default function BerandaPage() {
             {menuBuka ? "✕" : "☰"}
           </button>
         </nav>
-          {menuBuka && (
+          {menuBuka && ( 
           <div className="flex flex-col gap-4 border-t border-slate-700 px-6 py-4 text-sm text-slate-300 md:hidden">
             <Link href="/beranda" className="text-[#22c3f5]">Beranda</Link>
             <Link href="/kost/view">Kost</Link>
