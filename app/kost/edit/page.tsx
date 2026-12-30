@@ -5,13 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation'
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
-  id: number;
+  id_kost: number;
   nama_kost: string;
   alamat: string;
   deskripsi: string | null;
   fasilitas: string | null;
   noHp: string;
-}
+};
 
 function FormEditKost() {
 
@@ -34,7 +34,7 @@ function FormEditKost() {
     const ambilData = async () => {
       const res = await fetch("/api/kost");
       const hasil = await res.json();
-      const kost = (hasil.data ?? []).find((k: Kost) => String(k.id) === id);
+      const kost = (hasil.data ?? []).find((k: Kost) => k.id_kost === Number(id));
       if (kost) {
         setNamaKost(kost.nama_kost);
         setAlamat(kost.alamat);
