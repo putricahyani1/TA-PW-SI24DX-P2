@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
@@ -65,8 +66,11 @@ export default function BerandaPage() {
       {/* NAVBAR */}
       <header className="sticky top-0 z-20 bg-[#0a1230]/95 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/beranda" className="text-xl font-bold text-white">
-            P-<span className="text-[#22c3f5]">KOST</span>
+          <Link href="/beranda" className="flex items-center gap-2">
+            <Image src="/logo%20web.jpg" alt="Logo P-KOST" width={56} height={56} className="rounded-lg" />
+            <span className="text-xl font-bold text-white">
+              P-<span className="text-[#22c3f5]">KOST</span>
+            </span>
           </Link>
           <div className="hidden gap-8 text-sm text-slate-300 md:flex">
             <Link href="/beranda" className="text-[#22c3f5]">Beranda</Link>
