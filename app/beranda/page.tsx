@@ -40,6 +40,9 @@ export default function BerandaPage() {
   // state untuk status loading
   const [loading, setLoading] = useState(true);
 
+    // state untuk buka tutup menu di layar kecil
+  const [menuBuka, setMenuBuka] = useState(false);
+
   // ambil data kost waktu halaman dibuka
   useEffect(() => {
     const ambilData = async () => {
@@ -78,13 +81,30 @@ export default function BerandaPage() {
             <Link href="/kamar/view" className="hover:text-white">Kamar</Link>
             <a href="#cara-kerja" className="hover:text-white">Cara Kerja</a>
           </div>
-          <Link
+                    <Link
             href="/kost/add"
-            className="rounded-lg bg-[#22c3f5] px-4 py-2 text-sm font-semibold text-[#0a1230] hover:opacity-90"
+            className="hidden rounded-lg bg-[#22c3f5] px-4 py-2 text-sm font-semibold text-[#0a1230] hover:opacity-90 md:block"
           >
             Tambah Kost
           </Link>
+
+          {/* tombol menu untuk layar kecil */}
+          <button
+            onClick={() => setMenuBuka(!menuBuka)}
+            className="text-2xl text-white md:hidden"
+          >
+            {menuBuka ? "✕" : "☰"}
+          </button>
         </nav>
+          {menuBuka && (
+          <div className="flex flex-col gap-4 border-t border-slate-700 px-6 py-4 text-sm text-slate-300 md:hidden">
+            <Link href="/beranda" className="text-[#22c3f5]">Beranda</Link>
+            <Link href="/kost/view">Kost</Link>
+            <Link href="/kamar/view">Kamar</Link>
+            <a href="#cara-kerja" onClick={() => setMenuBuka(false)}>Cara Kerja</a>
+            <Link href="/kost/add" className="font-semibold text-[#22c3f5]">+ Tambah Kost</Link>
+          </div>
+        )}
       </header>
 
       {/* HERO */}
