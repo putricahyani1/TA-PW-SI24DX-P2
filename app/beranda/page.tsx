@@ -75,7 +75,7 @@ export default function BerandaPage() {
   const kostPilihan = dataTampil.slice(0, 4);
 
   return (
-    <main className="min-h-screen bg-[#f6f8fc] text-[#0a1230]">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f8fc] text-[#0a1230]">
       {/* NAVBAR */}
       <header className="sticky top-0 z-20 bg-[#0a1230]/95 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -319,6 +319,6 @@ export default function BerandaPage() {
           <p>© 2026 Tim TA-PW-SI24DX-P2. Universitas Teknokrat Indonesia.</p>
         </div>
       </footer>
-    </main>
+         </div>
   );
 }
