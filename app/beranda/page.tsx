@@ -40,9 +40,7 @@ export default function BerandaPage() {
   // state untuk status loading
   const [loading, setLoading] = useState(true);
 
-    // state untuk buka tutup menu di layar kecil
-  const [menuBuka, setMenuBuka] = useState(false);
-    // state untuk buka tutup menu di layar kecil
+   // state untuk buka tutup menu di layar kecil
   const [menuBuka, setMenuBuka] = useState(false);
   // state untuk kata kunci pencarian
   const [cari, setCari] = useState("");
