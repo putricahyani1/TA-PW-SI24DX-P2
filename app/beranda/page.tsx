@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import IlustrasiKamar from "./IlustrasiKamar";
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
@@ -224,8 +225,12 @@ export default function BerandaPage() {
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
                 {/* huruf depan nama kost sebagai pengganti foto */}
-                <div className="flex h-32 items-center justify-center bg-gradient-to-br from-[#0a1230] to-[#7b5cf5] text-5xl font-bold text-[#22c3f5]">
-                  {item.nama_kost.charAt(0).toUpperCase()}
+                 {/* ilustrasi kamar, warnanya ganti-ganti sesuai id kost */}
+                <div className="relative h-36 overflow-hidden">
+                  <IlustrasiKamar varian={item.id_kost % 4} />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0a1230]">
+                    {item.nama_kost}
+                  </span>
                 </div>
                 <div className="p-4">
                   <h3 className="font-bold">{item.nama_kost}</h3>
