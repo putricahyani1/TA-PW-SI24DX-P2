@@ -64,7 +64,15 @@ export default function BerandaPage() {
   }, []);
 
   // tampilkan 4 kost saja di beranda
-  const kostPilihan = dataKost.slice(0, 4);
+    // filter kost berdasarkan nama atau alamat
+  const dataTampil = dataKost.filter(
+    (item) =>
+      item.nama_kost.toLowerCase().includes(cari.toLowerCase()) ||
+      item.alamat.toLowerCase().includes(cari.toLowerCase())
+  );
+
+  // tampilkan 4 kost saja di beranda
+  const kostPilihan = dataTampil.slice(0, 4);
 
   return (
     <main className="min-h-screen bg-[#f6f8fc] text-[#0a1230]">
@@ -179,10 +187,29 @@ export default function BerandaPage() {
           </Link>
         </div>
 
+        <input
+          type="text"
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          placeholder="Cari nama kost atau alamat..."
+          className="mb-8 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#22c3f5]"
+        />
+
         {loading ? (
           <p className="text-slate-500">Memuat data kost...</p>
         ) : kostPilihan.length === 0 ? (
           <p className="rounded-xl bg-white p-8 text-center text-slate-500">
+                        {cari !== "" ? (
+              "Kost yang kamu cari tidak ditemukan."
+            ) : (
+              <>
+                Belum ada data kost. Yuk{" "}
+                <Link href="/kost/add" className="font-semibold text-[#7b5cf5]">
+                  tambah kost
+                </Link>{" "}
+                dulu.
+              </>
+            )}
             Belum ada data kost. Yuk{" "}
             <Link href="/kost/add" className="font-semibold text-[#7b5cf5]">
               tambah kost
