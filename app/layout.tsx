@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Image from "next/image";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,14 +29,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
 
         {/* header */}
-        <header>
-          {/* menampilkan logo web  */}
-          <Image src="/logo web.jpg"  // Mengambil gambar dari folder public
-          alt="Logo Web" 
-          width={320}  // Mengatur lebar logo
-          height={60} // Mengatur tinggi logo
-          priority //memprioritaskan pemuatan gambar
-          /> 
+        <header className="bg-[#0a1230]">
+          <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+            <Link href="/beranda" className="flex items-center gap-2">
+              {/* logo web, ukurannya dikecilkan */}
+              <Image
+                src="/logo web.jpg"
+                alt="Logo P-KOST"
+                width={44}
+                height={44}
+                className="rounded-lg"
+                priority
+              />
+              <span className="text-lg font-bold text-white">
+                P-<span className="text-[#22c3f5]">KOST</span>
+              </span>
+            </Link>
+            <div className="flex gap-6 text-sm text-slate-300">
+              <Link href="/beranda" className="hover:text-white">Beranda</Link>
+              <Link href="/kost/view" className="hover:text-white">Kost</Link>
+              <Link href="/kamar/view" className="hover:text-white">Kamar</Link>
+            </div>
+          </nav>
         </header>
         
         {/* content */}
