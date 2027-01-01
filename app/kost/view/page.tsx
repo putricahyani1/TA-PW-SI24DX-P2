@@ -1,6 +1,14 @@
 "use client"
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from "next/image";
+
+// foto kamar untuk kolom foto, bergantian sesuai id kost
+const fotoKamar = [
+  "/gambar/kamar-1.jpg",
+  "/gambar/kamar-2.jpg",
+  "/gambar/kamar-3.jpg",
+];
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
@@ -103,7 +111,7 @@ export default function ViewKostPage() {
           <table className="table">
             <thead className="bg-[#087F5B] text-white">
               <tr>
-                <th>No</th>
+                <th>No</th> <th>Foto</th>
                 <th>Nama Kost</th>
                 <th>Alamat</th>
                 <th>Fasilitas</th>
@@ -124,6 +132,15 @@ export default function ViewKostPage() {
                   <td>{item.alamat}</td>
                   <td>{item.fasilitas}</td>
                   <td>{item.noHp}</td>
+                  <td>
+  <Image
+    src={fotoKamar[item.id_kost % fotoKamar.length]}
+    alt={`Foto ${item.nama_kost}`}
+    width={80}
+    height={56}
+    className="h-14 w-20 rounded-lg object-cover"
+  />
+</td>
                   <td>
                     <div className="flex gap-2">
                       <Link href={`/kost/edit?id=${item.id_kost}`} className="btn btn-sm btn-outline">Edit</Link>
