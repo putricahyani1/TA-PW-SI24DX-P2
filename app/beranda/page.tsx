@@ -328,8 +328,9 @@ export default function BerandaPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {langkah.map((item) => (
             <div key={item.no} className="rounded-2xl bg-white p-6 shadow-sm">
-              <span className="text-3xl font-bold text-[#22c3f5]">{item.no}</span>
-              <h3 className="mt-3 font-bold">{item.judul}</h3>
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0a1230] text-lg font-bold text-[#22c3f5]">
+                {item.no}
+              </span>              <h3 className="mt-3 font-bold">{item.judul}</h3>
               <p className="mt-1 text-sm text-slate-500">{item.teks}</p>
             </div>
           ))}
