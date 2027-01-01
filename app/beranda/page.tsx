@@ -12,6 +12,7 @@ type Kost = {
   fasilitas: string | null;
   noHp: string;
 };
+
 // foto kamar untuk kartu kost
 const fotoKamar = [
   "/gambar/kamar-1.jpg",
@@ -45,8 +46,7 @@ export default function BerandaPage() {
   const [dataKost, setDataKost] = useState<Kost[]>([]);
   // state untuk status loading
   const [loading, setLoading] = useState(true);
-
-   // state untuk buka tutup menu di layar kecil
+  // state untuk buka tutup menu di layar kecil
   const [menuBuka, setMenuBuka] = useState(false);
   // state untuk kata kunci pencarian
   const [cari, setCari] = useState("");
@@ -69,8 +69,7 @@ export default function BerandaPage() {
     ambilData();
   }, []);
 
-  // tampilkan 4 kost saja di beranda
-    // filter kost berdasarkan nama atau alamat
+  // filter kost berdasarkan nama atau alamat
   const dataTampil = dataKost.filter(
     (item) =>
       item.nama_kost.toLowerCase().includes(cari.toLowerCase()) ||
@@ -81,12 +80,18 @@ export default function BerandaPage() {
   const kostPilihan = dataTampil.slice(0, 4);
 
   return (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f8fc] text-[#0a1230]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f8fc] text-[#0a1230]">
       {/* NAVBAR */}
       <header className="sticky top-0 z-20 bg-[#0a1230]/95 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/beranda" className="flex items-center gap-2">
-            <Image src="/logo%20web.jpg" alt="Logo P-KOST" width={56} height={56} className="rounded-lg" />
+            <Image
+              src="/logo%20web.jpg"
+              alt="Logo P-KOST"
+              width={56}
+              height={56}
+              className="rounded-lg"
+            />
             <span className="text-xl font-bold text-white">
               P-<span className="text-[#22c3f5]">KOST</span>
             </span>
@@ -97,7 +102,7 @@ export default function BerandaPage() {
             <Link href="/kamar/view" className="hover:text-white">Kamar</Link>
             <a href="#cara-kerja" className="hover:text-white">Cara Kerja</a>
           </div>
-                    <Link
+          <Link
             href="/kost/add"
             className="hidden rounded-lg bg-[#22c3f5] px-4 py-2 text-sm font-semibold text-[#0a1230] hover:opacity-90 md:block"
           >
@@ -112,7 +117,8 @@ export default function BerandaPage() {
             {menuBuka ? "✕" : "☰"}
           </button>
         </nav>
-          {menuBuka && ( 
+
+        {menuBuka && (
           <div className="flex flex-col gap-4 border-t border-slate-700 px-6 py-4 text-sm text-slate-300 md:hidden">
             <Link href="/beranda" className="text-[#22c3f5]">Beranda</Link>
             <Link href="/kost/view">Kost</Link>
@@ -153,7 +159,7 @@ export default function BerandaPage() {
             </div>
           </div>
 
-                    {/* foto hero */}
+          {/* foto hero */}
           <div className="relative hidden h-[26rem] md:block">
             <Image
               src="/gambar/hero-kost.jpg"
@@ -167,7 +173,6 @@ export default function BerandaPage() {
               <p className="text-2xl font-bold">{dataKost.length}+</p>
               <p className="text-xs text-slate-500">Kost terdaftar</p>
             </div>
-      
           </div>
         </div>
       </section>
@@ -226,16 +231,13 @@ export default function BerandaPage() {
             )}
           </p>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
-           
-         : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {kostPilihan.map((item) => (
               <div
-               key={item.id_kost}
+                key={item.id_kost}
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                                {/* foto kamar, bergantian sesuai id kost */}
+                {/* foto kamar, bergantian sesuai id kost */}
                 <div className="relative h-36 overflow-hidden">
                   <Image
                     src={fotoKamar[item.id_kost % fotoKamar.length]}
@@ -266,7 +268,7 @@ export default function BerandaPage() {
                   </div>
                   <p className="mt-3 text-sm text-slate-500">📞 {item.noHp}</p>
                   <Link
-                     href={`/kost/edit?id=${item.id_kost}`}
+                    href={`/kost/edit?id=${item.id_kost}`}
                     className="mt-4 block rounded-lg bg-[#0a1230] py-2 text-center text-sm font-semibold text-white hover:bg-[#121d45]"
                   >
                     Lihat Detail
@@ -340,6 +342,6 @@ export default function BerandaPage() {
           <p>© 2026 Tim TA-PW-SI24DX-P2. Universitas Teknokrat Indonesia.</p>
         </div>
       </footer>
-         </div>
+    </div>
   );
 }
