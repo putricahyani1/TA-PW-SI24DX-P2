@@ -199,7 +199,9 @@ export default function BerandaPage() {
         <div className="mx-auto grid max-w-6xl gap-6 px-6 py-8 sm:grid-cols-2 md:grid-cols-4">
           {keunggulan.map((item) => (
             <div key={item.judul} className="flex items-center gap-3">
-              <span className="text-2xl">{item.ikon}</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#22c3f5]/15 text-2xl">
+                {item.ikon}
+              </span>
               <div>
                 <p className="text-sm font-semibold">{item.judul}</p>
                 <p className="text-xs text-slate-400">{item.teks}</p>
