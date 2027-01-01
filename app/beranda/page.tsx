@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import IlustrasiKamar from "./IlustrasiKamar";
 
 // bentuk data kost sesuai tabel tb_kost
 type Kost = {
@@ -13,6 +12,12 @@ type Kost = {
   fasilitas: string | null;
   noHp: string;
 };
+// foto kamar untuk kartu kost
+const fotoKamar = [
+  "/gambar/kamar-1.jpg",
+  "/gambar/kamar-2.jpg",
+  "/gambar/kamar-3.jpg",
+];
 
 // data statis untuk section keunggulan
 const keunggulan = [
@@ -148,13 +153,21 @@ export default function BerandaPage() {
             </div>
           </div>
 
-          {/* kotak dekorasi pengganti foto, nanti bisa diganti gambar */}
-          <div className="relative hidden h-80 md:block">
-            <div className="absolute right-0 top-0 h-72 w-72 rounded-3xl bg-gradient-to-br from-[#7b5cf5] to-[#22c3f5] opacity-80" />
-            <div className="absolute bottom-0 left-8 flex h-44 w-56 flex-col justify-center rounded-2xl bg-white p-5 text-[#0a1230] shadow-xl">
-              <p className="text-3xl font-bold">{dataKost.length}+</p>
-              <p className="text-sm text-slate-500">Kost terdaftar</p>
+                    {/* foto hero */}
+          <div className="relative hidden h-[26rem] md:block">
+            <Image
+              src="/gambar/hero-kost.jpg"
+              alt="Kamar kost yang nyaman"
+              fill
+              priority
+              sizes="50vw"
+              className="rounded-3xl object-cover"
+            />
+            <div className="absolute bottom-4 left-4 rounded-2xl bg-white px-5 py-3 text-[#0a1230] shadow-xl">
+              <p className="text-2xl font-bold">{dataKost.length}+</p>
+              <p className="text-xs text-slate-500">Kost terdaftar</p>
             </div>
+          </div>
           </div>
         </div>
       </section>
