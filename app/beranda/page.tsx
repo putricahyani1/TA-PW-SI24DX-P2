@@ -344,10 +344,18 @@ export default function BerandaPage() {
           <h2 className="mb-10 text-3xl font-bold">Cerita Dari Penghuni</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {testimoni.map((item) => (
-              <div key={item.nama} className="rounded-2xl bg-[#0a1230] p-6">
-                <p className="text-slate-300">“{item.isi}”</p>
-                <p className="mt-4 font-semibold">{item.nama}</p>
-                <p className="text-xs text-slate-400">{item.asal}</p>
+                            <div key={item.nama} className="rounded-2xl bg-[#0a1230] p-6">
+                <p className="text-yellow-400">★★★★★</p>
+                <p className="mt-3 text-slate-300">“{item.isi}”</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#22c3f5] font-bold text-[#0a1230]">
+                    {item.nama.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="font-semibold">{item.nama}</p>
+                    <p className="text-xs text-slate-400">{item.asal}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
