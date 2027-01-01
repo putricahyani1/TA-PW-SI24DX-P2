@@ -132,7 +132,22 @@ export default function BerandaPage() {
       {/* HERO */}
       <section className="bg-gradient-to-br from-[#0a1230] via-[#121d45] to-[#1b2a66] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-2">
-                    <div>
+                    <div>             {/* kolom cari cepat */}
+            <div className="mt-8 flex max-w-md overflow-hidden rounded-xl bg-white p-1.5 shadow-lg">
+              <input
+                type="text"
+                value={cari}
+                onChange={(e) => setCari(e.target.value)}
+                placeholder="Cari nama kost atau alamat..."
+                className="w-full px-4 py-2 text-sm text-[#0a1230] outline-none"
+              />
+              <a
+                href="#pilihan-kost"
+                className="rounded-lg bg-[#0a1230] px-5 py-2 text-sm font-semibold text-white hover:bg-[#121d45]"
+              >
+                Cari
+              </a>
+            </div>
             <span className="inline-block rounded-full border border-[#22c3f5]/40 bg-[#22c3f5]/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#22c3f5]">
               Living &amp; Co-Stay
             </span>
@@ -196,6 +211,7 @@ export default function BerandaPage() {
 
       {/* KOST PILIHAN */}
       <section className="mx-auto max-w-6xl px-6 py-16">
+      <section id="pilihan-kost" className="mx-auto max-w-6xl px-6 py-16"></section>
         <div className="mb-8 flex items-end justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-[#7b5cf5]">
