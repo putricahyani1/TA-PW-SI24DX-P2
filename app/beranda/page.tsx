@@ -132,18 +132,20 @@ export default function BerandaPage() {
       {/* HERO */}
       <section className="bg-gradient-to-br from-[#0a1230] via-[#121d45] to-[#1b2a66] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-2">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#22c3f5]">
+                    <div>
+            <span className="inline-block rounded-full border border-[#22c3f5]/40 bg-[#22c3f5]/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#22c3f5]">
               Living &amp; Co-Stay
-            </p>
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
-              Temukan Kost <br /> Yang Terasa <span className="text-[#22c3f5]">Seperti Rumah.</span>
+            </span>
+            <h1 className="mt-5 text-4xl font-bold leading-tight lg:text-5xl">
+              Temukan Kost Yang Terasa{" "}
+              <span className="text-[#22c3f5]">Seperti Rumah.</span>
             </h1>
             <p className="mt-5 max-w-md text-slate-300">
               P-KOST membantu kamu mencari, memilih, dan memesan kamar kost dengan
               informasi yang lengkap dan jelas.
             </p>
-            <div className="mt-8 flex gap-4">
+
+            <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/kost/view"
                 className="rounded-lg bg-[#22c3f5] px-6 py-3 font-semibold text-[#0a1230] hover:opacity-90"
@@ -169,8 +171,8 @@ export default function BerandaPage() {
               sizes="50vw"
               className="rounded-3xl object-cover"
             />
-            <div className="absolute bottom-4 left-4 rounded-2xl bg-white px-5 py-3 text-[#0a1230] shadow-xl">
-              <p className="text-2xl font-bold">{dataKost.length}+</p>
+              <div className="absolute bottom-4 left-4 rounded-2xl bg-white px-5 py-3 text-[#0a1230] shadow-xl">
+              <p className="text-2xl font-bold">{dataKost.length}</p>
               <p className="text-xs text-slate-500">Kost terdaftar</p>
             </div>
           </div>
