@@ -167,7 +167,7 @@ export default function BerandaPage() {
               <p className="text-2xl font-bold">{dataKost.length}+</p>
               <p className="text-xs text-slate-500">Kost terdaftar</p>
             </div>
-          </div>
+      
           </div>
         </div>
       </section>
@@ -213,7 +213,7 @@ export default function BerandaPage() {
           <p className="text-slate-500">Memuat data kost...</p>
         ) : kostPilihan.length === 0 ? (
           <p className="rounded-xl bg-white p-8 text-center text-slate-500">
-                        {cari !== "" ? (
+            {cari !== "" ? (
               "Kost yang kamu cari tidak ditemukan."
             ) : (
               <>
@@ -224,23 +224,26 @@ export default function BerandaPage() {
                 dulu.
               </>
             )}
-            Belum ada data kost. Yuk{" "}
-            <Link href="/kost/add" className="font-semibold text-[#7b5cf5]">
-              tambah kost
-            </Link>{" "}
-            dulu.
           </p>
         ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+           
+         : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {kostPilihan.map((item) => (
               <div
                key={item.id_kost}
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                {/* huruf depan nama kost sebagai pengganti foto */}
-                 {/* ilustrasi kamar, warnanya ganti-ganti sesuai id kost */}
+                                {/* foto kamar, bergantian sesuai id kost */}
                 <div className="relative h-36 overflow-hidden">
-                  <IlustrasiKamar varian={item.id_kost % 4} />
+                  <Image
+                    src={fotoKamar[item.id_kost % fotoKamar.length]}
+                    alt={`Kamar ${item.nama_kost}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    className="object-cover"
+                  />
                   <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0a1230]">
                     {item.nama_kost}
                   </span>
