@@ -46,9 +46,7 @@ export default function ViewKostPage() {
     ambilData();
   }, []);
 
-  // fungsi hapus data kost, id dikirim lewat body sesuai API
-  const handleHapus = async (id: number) => {
-     // hapus kost berdasarkan id_kost
+  // hapus kost berdasarkan id_kost, id dikirim lewat body sesuai API
   const handleHapus = async (id: number) => {
     if (!confirm("Yakin ingin menghapus kost ini?")) return;
 
@@ -65,23 +63,8 @@ export default function ViewKostPage() {
       return;
     }
 
-    // hapus data dari tampilan tanpa perlu muat ulang
+    // hapus juga dari tampilan tabel tanpa perlu muat ulang
     setDataKost(dataKost.filter((k) => k.id_kost !== id));
-  };
-
-    const res = await fetch("/api/kost", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id })
-    });
-    const hasil = await res.json();
-
-    if (hasil.success) {
-      // hapus juga dari tampilan tabel
-      setDataKost(dataKost.filter((k) => k.id !== id));
-    } else {
-      alert(hasil.message);
-    }
   }
 
   // filter data berdasarkan nama kost atau alamat
@@ -111,7 +94,8 @@ export default function ViewKostPage() {
           <table className="table">
             <thead className="bg-[#087F5B] text-white">
               <tr>
-                <th>No</th> <th>Foto</th>
+                <th>No</th>
+                <th>Foto</th>
                 <th>Nama Kost</th>
                 <th>Alamat</th>
                 <th>Fasilitas</th>
@@ -121,30 +105,31 @@ export default function ViewKostPage() {
             </thead>
             <tbody>
               {loading && (
-                <tr><td colSpan={6} className="text-center">Memuat data...</td></tr>
+                <tr><td colSpan={7} className="text-center">Memuat data...</td></tr>
               )}
               {!loading && dataTampil.length === 0 && (
-                <tr><td colSpan={6} className="text-center">Data kost tidak ditemukan</td></tr>
+                <tr><td colSpan={7} className="text-center">Data kost tidak ditemukan</td></tr>
               )}
               {dataTampil.map((item, index) => (
-              <tr key={item.id_kost} className="hover:bg-[#F0F7F3] transition-all duration-200">                  <td>{index + 1}</td>
+                <tr key={item.id_kost} className="hover:bg-[#F0F7F3] transition-all duration-200">
+                  <td>{index + 1}</td>
+                  <td>
+                    <Image
+                      src={fotoKamar[item.id_kost % fotoKamar.length]}
+                      alt={`Foto ${item.nama_kost}`}
+                      width={80}
+                      height={56}
+                      className="h-14 w-20 rounded-lg object-cover"
+                    />
+                  </td>
                   <td>{item.nama_kost}</td>
                   <td>{item.alamat}</td>
                   <td>{item.fasilitas}</td>
                   <td>{item.noHp}</td>
                   <td>
-  <Image
-    src={fotoKamar[item.id_kost % fotoKamar.length]}
-    alt={`Foto ${item.nama_kost}`}
-    width={80}
-    height={56}
-    className="h-14 w-20 rounded-lg object-cover"
-  />
-</td>
-                  <td>
                     <div className="flex gap-2">
                       <Link href={`/kost/edit?id=${item.id_kost}`} className="btn btn-sm btn-outline">Edit</Link>
-                      <button onClick={() => handleHapus(item.id)} className="btn btn-sm btn-error text-white">Hapus</button>
+                      <button onClick={() => handleHapus(item.id_kost)} className="btn btn-sm btn-error text-white">Hapus</button>
                     </div>
                   </td>
                 </tr>
